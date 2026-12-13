@@ -1,0 +1,7 @@
+.venv/
+cache/
+cache-before-*/
+__pycache__/
+*.pyc
+*.so
+.ruff_cache/
