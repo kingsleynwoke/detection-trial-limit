@@ -1,6 +1,6 @@
 # Hydrogen pipeline inspection windows
 
-Companion calculation for *Scheduling hydrogen pipeline inspections under rolling annual risk limits*, Kingsley Chimezie Nwokebirinwa and Dirk Peschka. This is a simulation study of a model limit per initial flaw. It cannot determine inspection dates for a real asset.
+Companion calculation for *Minimum inspection counts under rolling annual risk limits for hydrogen pipelines*, Kingsley Chimezie Nwokebirinwa and Dirk Peschka. This is a simulation study of a model limit per initial flaw. It cannot determine inspection dates for a real asset.
 
 ## Check the article from existing results
 
@@ -21,10 +21,10 @@ python -m pip install -r requirements.txt
 OMP_NUM_THREADS=6 bash reproduce.sh
 ~~~
 
-On a configured system the 18 unit tests alone can be run with the following command.
+On a configured system the 20 unit tests alone can be run with the following command.
 
 ~~~sh
-python -m unittest -v test_decisions test_schedule test_audit
+python -m unittest -v test_decisions test_schedule test_audit test_lifetime
 ~~~
 
 The C++ library builds locally in cache on the first import of model.py. No simulation input is downloaded. The rolling-window calculation uses extended precision. Use a platform with at least 62 fraction bits in NumPy longdouble, such as the tested Linux x86-64 system. Recompilation on other platforms can change the last digits, figure metadata or rare event assignments near bin edges.
@@ -43,7 +43,7 @@ The C++ library builds locally in cache on the first import of model.py. No simu
 | Are the main article values consistent? | check_article.py | article_summary.csv |
 | How are the eight plots made? | figures.py, new_figures.py and audit_figures.py | figures/*.pdf |
 
-All CSV files are in results. Table 1 specifies the distributions in model.py. Table 2 uses nominal rows of pooled.csv. Table 3 gives the first five rows of article_summary.csv. Table 7 uses the independent EMAT rows of decisions.csv at period 2. Figure 1 illustrates the window convention. Figure 2 evaluates the equations. Figure 3 uses pooled and pooled_annual. Figure 6 uses windows and surface. The new tables and figures are described below.
+All CSV files are in results. Table 1 specifies the distributions in model.py. Table 2 uses nominal rows of pooled.csv. Table 3 gives the first five rows of article_summary.csv. Table 8 uses the independent EMAT rows of decisions.csv at period 2. Figure 1 illustrates the window convention. Figure 2 evaluates the equations. Figure 3 uses pooled and pooled_annual. Figure 6 uses windows and surface. The new tables and figures are described below.
 
 ## Reading the data
 
@@ -99,3 +99,11 @@ The source is Table 5 on report page 20, PDF page 29, and Appendix A, Table 1 fo
 field_check.py generates emat_pairs.csv, emat_thresholds.csv and bias.csv. Rounding checks vary the integer depths by half a point and measured thickness by half its last reported unit. Nominal thickness is fixed. The X52 group consists only of joint 16-38. The single sensitivity subset drops IDs 5, 6, 10 and 19. Figure 8 uses the original numerical calls and a separate hypothetical bias study. Neither the signed errors nor the flag counts are used to fit the X65 inspection surface. They do not validate inspection timing.
 
 All eight figures are PDFs. new_figures.py generates Figures 4 and 8. The test suite checks the selection counts, the rounded threshold sensitivity and the inspection-date tie rule. The computational reconstruction and manuscript revision were assisted by ChatGPT. See the article declarations for the history of the original study.
+
+## Paired 40-year probabilities
+
+Table 7 uses results/lifetime.csv. After followup.py, run python lifetime.py. It replays the same six million paths using the union of inspection dates and checks exact agreement of the retained event times and every common dimension against the follow-up cache. No additional independent paths are claimed. This is a descriptive reanalysis after the original test. It leaves the original and revised test protocols unchanged.
+
+The four decade columns cover consecutive half-open intervals starting at 0, 10, 20 and 30 years and ending at 10, 20, 30 and 40. They all use the initial cohort as denominator. The 40-year probability is their sum. Excess is the average within-path difference relative to two-year inspection. The associated standard error includes zero differences for paths outside the horizon. Ratio uncertainty uses the delta method with the paired covariance. These standard errors quantify simulation error only.
+
+Table 5 studies earlier dates with a separate scrambled sample. Do not mix the original minimax result in that table with the revised dates in Table 7.

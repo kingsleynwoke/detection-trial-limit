@@ -132,6 +132,29 @@ def main():
         )
     trace = read("growth_trace", half_width=2)
     assert len(trace) == 12 and sum(float(x["ratio"]) > 1 for x in trace) == 11
+    baseline, revised, eight = read("lifetime")
+    for record, plan, nreturns, expected_peak, expected_total in [
+        (baseline, "period2", 19, 0.951, 6.236),
+        (revised, "revised7", 7, 0.961, 26.239),
+        (eight, "cap80", 8, 0.816, 21.924),
+    ]:
+        assert record["plan"] == plan and int(record["paths"]) == 6000000
+        assert int(record["returns"]) == nreturns
+        total = float(record["total"])
+        assert (
+            abs(sum(float(record[f"decade{k}"]) for k in range(1, 5)) - total) < 1e-12
+        )
+        assert round(1000 * float(record["peak"]), 3) == expected_peak
+        assert round(1000 * total, 3) == expected_total
+        assert abs(float(record["excess"]) - total + float(baseline["total"])) < 1e-12
+        assert abs(float(record["ratio"]) - total / float(baseline["total"])) < 1e-12
+    for key in ["peak", "total"]:
+        assert abs(float(summary[key]) - float(revised[key])) < 1e-12
+    tail = sum(float(revised[k]) - float(baseline[k]) for k in ["decade3", "decade4"])
+    assert round(tail / float(revised["excess"]) * 100, 1) == 63.4
+    assert round(float(revised["excess"]) * 1000, 3) == 20.003
+    assert round(float(revised["excess_se"]) * 1000, 3) == 0.024
+    assert round(float(revised["ratio"]), 2) == 4.21
     print("Article checks passed.")
 
 
