@@ -111,6 +111,27 @@ def main():
     ext = read("emat_pairs")
     assert len(ext) == 17 and all(float(x["error_pp"]) < 0 for x in ext)
     assert [int(x["lost"]) for x in read("emat_thresholds", group="all")] == [0, 2, 7]
+    families = read("audit_families")
+    assert [row["group"] for row in families] == list("ABCD")
+    assert [int(r["failed"]) for r in families] == [35, 0, 0, 0]
+    assert [int(r["tests"]) for r in families] == [39008, 39001, 39043, 1]
+    (summary,) = read("followup")
+    assert int(summary["paths"]) == 6000000 and int(summary["passed"]) == 1
+    assert round(float(summary["peak"]) * 1000, 3) == 0.961
+    assert round(float(summary["total"]) * 1000, 3) == 26.239
+    for dataset, count, column in [
+        ("followup_lower", 7, "lower_log_min"),
+        ("followup_cover", 39001, "upper_log_min"),
+    ]:
+        values = read(dataset)
+        assert len(values) == count
+        lowest = min(float(x["log_e"]) for x in values)
+        assert (
+            lowest > float(summary["required"])
+            and abs(lowest - float(summary[column])) < 1e-10
+        )
+    trace = read("growth_trace", half_width=2)
+    assert len(trace) == 12 and sum(float(x["ratio"]) > 1 for x in trace) == 11
     print("Article checks passed.")
 
 
