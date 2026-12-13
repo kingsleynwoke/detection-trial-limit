@@ -1,0 +1,10 @@
+# Fixed verification plan
+
+The inspection policies were selected using the earlier design and scrambled Sobol experiments. Independent generator seed 83071564. Use all 64 batches of 100,000 observations. The criteria below were specified while independent paths were being generated, before computing the test statistics. This is an internal analysis plan, not an externally registered protocol. Total type I budget 0.05. No optional stopping.
+
+- A (0.025). Test the conjunction of seven lower witnesses and all expanded windows for best7. Lower windows are the years ending at 2.25, 6.25, 11, 16.75, 23, 30 and 40, excluding the right edge. Each later window uses preceding deadlines 2, 6, 10.75, 16.5, 22.75 and 29.75. Upper dates are 1.75, 5.25, 9.25, 14, 19.25, 24.25, 31.75. If all tests pass, conclude that seven is the minimum under independent inspections on the specified grid for the simulated law.
+- B (0.010). All expanded windows under cap80 at contamination weight 0.03. At each path, any joint dependence may replace the independent detection law on at most 3 percent of its probability, preserving the marginal detection probabilities. Use the sharp upper escape probability in the unknown component.
+- C (0.010). Test all expanded windows for period 2, all fixed years for period 2.5, and the baseline-only lower year ending at 2.25. This gives the period-2 rolling maximum interval and the 2.5-year reversal. Also require baseline-only mass in [2,2.75) above threshold to identify the fixed-year maximum.
+- D (0.005). Under the shared uniform dependence model check that [12,13) exceeds the target even for all quarterly dates. Every sub-schedule then fails.
+
+For every family require all component tests to pass, using only the listed statements. Target 0.001. Grid of window starts in 0.001 years, outward cover length 1.001, clipped at 40. Markov test based on product of 1+b(Y-q) over independent draws. Use b=0.18 for lower assertions and b=-0.1 for upper assertions. The test only addresses the numerical law. Estimates of limiting contamination, alternate shifts or other scenarios are exploratory.
