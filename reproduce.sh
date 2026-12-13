@@ -7,8 +7,8 @@ mkdir -p results figures
 if [ -d cache ] && [ -n "$(ls -A cache)" ]; then
     mv cache "cache-before-$(date +%Y%m%d-%H%M%S)-$$"
 fi
-for stage in model decisions precision paired supplemental ode_check verify check_article figures; do
+for stage in model decisions precision paired supplemental ode_check verify schedule minimax certificate_check field_check check_article figures new_figures; do
     echo "Running $stage"
     python "$stage.py"
 done
-python -m unittest -v test_decisions
+python -m unittest -v test_decisions test_schedule

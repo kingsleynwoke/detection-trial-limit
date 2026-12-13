@@ -1,6 +1,6 @@
 # Hydrogen pipeline inspection windows
 
-Companion calculation for *How annual risk windows change inspection intervals for hydrogen pipelines*, Kingsley Chimezie Nwokebirinwa and Dirk Peschka. This is a simulation study of a model limit per initial flaw. It cannot determine inspection dates for a real asset.
+Companion calculation for *Scheduling hydrogen pipeline inspections under rolling annual risk limits*, Kingsley Chimezie Nwokebirinwa and Dirk Peschka. This is a simulation study of a model limit per initial flaw. It cannot determine inspection dates for a real asset.
 
 ## Check the article from existing results
 
@@ -12,7 +12,7 @@ python check_article.py
 
 ## Rebuild from simulated inputs
 
-Tested on Linux x86-64 with CPython 3.12.16 and GCC 14.2.0. Use a Linux environment with a C++17 compiler and OpenMP support. Windows users can use WSL with the Linux toolchain. Allow several minutes and at least 4 GB of free disk space per run. The script preserves earlier nonempty caches as cache-before-* and replaces the results and figure files.
+Tested on Linux x86-64 with CPython 3.12.16 and GCC 14.2.0. Use a Linux environment with a C++17 compiler and OpenMP support. Windows users can use WSL with the Linux toolchain. Allow tens of minutes depending on processor speed, 8 GB of available memory and at least 4 GB of free disk space per run. The script preserves earlier nonempty caches as cache-before-* and replaces the results and figure files.
 
 ~~~sh
 python3.12 -m venv .venv
@@ -21,10 +21,10 @@ python -m pip install -r requirements.txt
 OMP_NUM_THREADS=6 bash reproduce.sh
 ~~~
 
-On a configured system the 10 unit tests alone can be run with the following command.
+On a configured system the 13 unit tests alone can be run with the following command.
 
 ~~~sh
-python -m unittest -v test_decisions
+python -m unittest -v test_decisions test_schedule
 ~~~
 
 The C++ library builds locally in cache on the first import of model.py. No simulation input is downloaded. The output files in results and figures were reproduced in a clean working directory. Recompilation on other platforms can change the last digits, figure metadata or rare event assignments near bin edges.
@@ -41,9 +41,9 @@ The C++ library builds locally in cache on the first import of model.py. No simu
 | Do two solvers agree? | ode_check.py | ode.csv |
 | Does the calculation reproduce earlier results? | verify.py | archive_comparison.csv, paths.csv |
 | Are the main article values consistent? | check_article.py | article_summary.csv |
-| How are the four plots made? | figures.py | figures/*.pdf |
+| How are the six plots made? | figures.py and new_figures.py | figures/*.pdf |
 
-All CSV files are in results. Table 1 specifies the distributions in model.py. Table 2 uses nominal rows of pooled.csv. Table 3 gives the first five rows of article_summary.csv. Table 4 uses the independent EMAT rows of decisions.csv at period 2. Figure 1 illustrates the window convention. Figure 2 evaluates the equations. Figure 3 uses pooled and pooled_annual. Figure 4 uses windows and surface.
+All CSV files are in results. Table 1 specifies the distributions in model.py. Table 2 uses nominal rows of pooled.csv. Table 3 gives the first five rows of article_summary.csv. Table 6 uses the independent EMAT rows of decisions.csv at period 2. Figure 1 illustrates the window convention. Figure 2 evaluates the equations. Figure 3 uses pooled and pooled_annual. Figure 5 uses windows and surface. The new tables and figures are described below.
 
 ## Reading the data
 
@@ -56,6 +56,26 @@ All CSV files are in results. Table 1 specifies the distributions in model.py. T
 
 ## Provenance
 
-The original archive is 3_paper2_inspection_intervals.zip, SHA-256 3eb50a34f678dfe179d500738daa78d1b39b190befc6dcb3dc535187c10790c2. The internal numbering predates the current paper sequence. The inputs directory retains numerical checks from the original D6 deliverable. The d6_partial_dependence file is retained for provenance only. All primary estimates are regenerated from the distributions and seeds. The earlier array of hydrogen lifetimes used a different growth convention, documented in Appendix B.
+The original archive is 3_paper2_inspection_intervals.zip, SHA-256 3eb50a34f678dfe179d500738daa78d1b39b190befc6dcb3dc535187c10790c2. The internal numbering predates the current paper sequence. The inputs directory retains numerical checks from the original D6 deliverable. The d6_partial_dependence file is retained for provenance only. All simulated paths are regenerated from the distributions and seeds. The external seam sizing data have separate provenance below. The earlier array of hydrogen lifetimes used a different growth convention, documented in Appendix B.
 
 This separate local project has no remote. The original source materials remain with their authors. No public redistribution licence has been selected.
+
+## Variable inspection schedules and validation
+
+The current revision adds three distinct numerical experiments. Each includes the mandatory baseline in the schedule but excludes it from return counts.
+
+1. schedule.py uses the original 300,000 paths for the design and 16 new Sobol scrambles of 65,536 paths for the first check. The original periodic comparisons used different seeds. Files design.csv, certificates.csv, schedule_replications.csv and schedule_test.csv give the design and fixed-date evaluations. Files redesign.csv and redesign_certificates.csv result from optimising anew on the pooled check sample.
+2. minimax.py searches for the best worst-year probability with seven returns on the design sample. The final row of minimax_search.csv is a lower-bound test with eight returns. Use the last row with bound equal to 7 for the selected dates. Table 4 uses certificates.csv for cap100 and minimax_lower.csv for the minimax witnesses. Times in those files are the first and last included event times, both included. Only the mass in a window of width strictly less than one is used as a witness. The last mass equals the achieved peak. Run python certificate_check.py after the cache is built to check the masses directly from dimensions. It scans by right endpoints independently of the search.
+3. Table 5 and Figure 4 use confirmation.csv and confirmation_runs.csv. These four schedules were evaluated on 16 further Sobol scrambles of 262,144 paths. Period2, cap100, best7 and cap80 correspond respectively to periodic, latest, minimax and eight returns. The column over counts smaller replicates that exceed the illustrative target. Never average sample maxima to reproduce the peak of the pooled sample. Delays affect every visit including baseline.
+
+The minimum count and peak in this study are conditional on the empirical paths, the finite date grid and the assumptions in Proposition 1. The algorithm only certifies a count when the lower bound is attained by a separately verified schedule. An unsuccessful upper check does not imply a globally infeasible problem. test_schedule.py enumerates 128 schedules in each of 64 small examples. Keep the 40-year horizon, quarter-year grid and reference parameters intact when reproducing the article. The application-specific tests intentionally check those inputs.
+
+## External EMAT measurements
+
+The derived data in inputs/emat.csv come from Jennifer M. O'Brian, Battelle Memorial Institute, August 2017, US DOT PHMSA contract DTPH56-11-T-000003, [Phase II Task 2 report](https://primis.phmsa.dot.gov/rd/FileGet/11628/Ph2Task2_FINAL.pdf). SHA-256 of the consulted PDF is 627d617d7d2b0f66fa435ca1d11a394532ce66b78d71fd90dea4893ebed90722.
+
+The source is Table 5 on report page 20, PDF page 29, and Appendix A, Table 1 for nominal and measured thickness. Appendix A was prepared by P. Tomar and B. Nestleroth. The primary table gives averages of the two slowest pulls. The data are manually transcribed and aggregated by anomaly ID. For IDs with multiple components the reference is the largest reported fracture depth associated with that identifier. CW denotes cold weld and HC hook crack. Features 3, 4, 7, 16 and 18 belong to the long lamination. Features 11 and 12 lack a numerical reference and 13 and 14 are stringers. Missing values for N on IDs 5, 6 and 9 are excluded from sizing. They do not signify zero depth. The retrospective reassessment in Table 6 was excluded. The correspondence between nominal and measured thickness follows the source footnote. Keep the reported thickness in inches before taking the ratio.
+
+field_check.py generates emat_pairs.csv, emat_thresholds.csv and bias.csv. Rounding checks vary the integer depths by half a point and measured thickness by half its last reported unit. Nominal thickness is fixed. The X52 group consists only of joint 16-38. The single sensitivity subset drops IDs 5, 6, 10 and 19. Figure 6 uses the original numerical calls and a separate hypothetical bias study. Neither the signed errors nor the flag counts are used to fit the X65 inspection surface. They do not validate inspection timing.
+
+All six figures are PDFs. new_figures.py generates Figures 4 and 6. The test suite checks the selection counts, the rounded threshold sensitivity and the inspection-date tie rule. The computational reconstruction and manuscript revision were assisted by ChatGPT. See the article declarations for the history of the original study.
