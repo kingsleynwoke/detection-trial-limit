@@ -56,10 +56,16 @@ def score(y, b, n=N):
 
 
 def covers(t, w, scale=STEP, n=N):
-    # Exact floor(scale*t) for binary64 times with up to 10 extra bits.
-    # A directly rounded binary64 product could put a near-edge time in the wrong bin.
-    assert np.finfo(np.longdouble).nmant >= 62
-    k = (t.astype(np.longdouble) * scale).astype(int)
+    # Exact floor(scale*t) for binary64 times without near-edge rounding errors.
+    if np.finfo(np.longdouble).nmant >= 62:
+        k = (t.astype(np.longdouble) * scale).astype(int)
+    else:
+        from decimal import Decimal
+        prod = t * scale
+        k = np.floor(prod).astype(int)
+        near = np.flatnonzero(np.abs(prod - np.round(prod)) < 1e-11)
+        for idx in near:
+            k[idx] = int(Decimal(float(t[idx])) * scale)
     starts = np.arange(39 * scale + 1)
     ends = np.minimum(starts + scale + 1, 40 * scale)
 

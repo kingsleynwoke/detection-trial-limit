@@ -155,6 +155,16 @@ def main():
     assert round(float(revised["excess"]) * 1000, 3) == 20.003
     assert round(float(revised["excess_se"]) * 1000, 3) == 0.024
     assert round(float(revised["ratio"]), 2) == 4.21
+    pareto = read("pareto_joint")
+    assert len(pareto) == 11
+    p12 = read("pareto_joint", plan="pareto_12")[0]
+    p14 = read("pareto_joint", plan="pareto_14")[0]
+    p19 = read("pareto_joint", plan="pareto_19")[0]
+    assert float(p12["c40_per_1000"]) < 10.0 and int(p12["above_16"]) == 0
+    assert float(p14["rolling_per_1000"]) < 0.5 and float(p19["c40_per_1000"]) < 3.5
+    freq = read("freq_bridge")
+    assert [int(r["min_returns"]) for r in freq] == [7, 7, 7, 6, 4, 0]
+    assert [int(float(r["longest_periodic_months"])) for r in freq] == [24, 24, 30, 51, 111, 480]
     print("Article checks passed.")
 
 

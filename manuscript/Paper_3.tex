@@ -1,0 +1,732 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=17mm,top=19mm,bottom=19mm,headheight=12pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{amsmath,mathptmx,graphicx,booktabs,array,xcolor,titlesec,fancyhdr,caption,microtype}
+\usepackage{hyperref}
+\definecolor{sea}{HTML}{205C73}
+\definecolor{ink}{HTML}{172631}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
+pdftitle={Minimum inspection counts under rolling annual risk limits for hydrogen pipelines},
+pdfauthor={Kingsley C. Nwokebirinwa and Dirk Peschka}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\itshape K.C. Nwokebirinwa and D. Peschka}
+\fancyhead[R]{\footnotesize\itshape Inspection planning under rolling annual limits}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{start}{\fancyhf{}\fancyfoot[L]{\footnotesize\itshape Preprint submitted for peer review}\fancyfoot[R]{\small\thepage}\renewcommand{\footrulewidth}{.35pt}}
+\titleformat{\section}{\normalfont\fontsize{11}{12.5}\selectfont\bfseries}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalfont\itshape}{\thesubsection.}{.42em}{}
+\titlespacing*{\section}{0pt}{11pt plus 2pt minus 1pt}{6pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 1pt}{4pt}
+\captionsetup{hypcap=false,font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false,skip=4pt}
+\captionsetup[figure]{name=Fig.}
+\setlength\parindent{1em}
+\setlength\columnsep{6.5mm}
+\setlength\textfloatsep{12pt plus 2pt minus 3pt}
+\setlength\dbltextfloatsep{13pt plus 2pt minus 3pt}
+\renewcommand{\dbltopfraction}{.88}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\textfraction}{.09}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\tabcolsep}{2.4pt}
+\setlength{\emergencystretch}{1.35em}
+\widowpenalty=7000 \clubpenalty=6500
+\newcommand{\fig}[3]{\begin{figure*}[!t]\centering\includegraphics[width=.98\linewidth]{figures/#1.pdf}\caption{#2}\label{#3}\end{figure*}}
+\newcommand{\subtitle}[1]{\par\medskip\noindent\textit{#1}\par\nobreak\noindent}
+\newcommand{\um}{\,\mu\mathrm{m}}
+\newcommand{\dk}{\Delta K}
+\newcommand{\ku}{\,\mathrm{MPa}\sqrt{\mathrm{m}}}
+\newcommand{\ab}{\bar{\alpha}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textsf{doi.org/#1}}}
+
+\begin{document}
+\lefthyphenmin=2\relax \righthyphenmin=3\relax
+\hyphenpenalty=150 \doublehyphendemerits=50000
+\finalhyphendemerits=50000 \brokenpenalty=10000
+\hyphenation{MPa HEDE Table Section Appendix threshold}
+\twocolumn[{
+\begingroup\parindent=0pt
+{\raggedright\fontsize{19.5}{22}\selectfont Minimum inspection counts under rolling annual risk limits\\for hydrogen pipelines
+\par}
+\vspace{9pt}
+{\large Kingsley C. Nwokebirinwa$^{\mathrm{a,b,*}}$, Dirk Peschka$^{\mathrm{a}}$\par}
+\vspace{5pt}
+{\small\itshape $^{\mathrm{a}}$ Weierstrass Institute for Applied Analysis and Stochastics (WIAS), Berlin, Germany\\
+$^{\mathrm{b}}$ Technische Universit\"at Berlin, Berlin, Germany\par}
+\vspace{4pt}
+{\small $^{*}$ \textit{Corresponding author:}\quad
+\href{mailto:chimezienwok@gmail.com}{chimezienwok@gmail.com} (K.C. Nwokebirinwa);\quad
+\href{mailto:dirk.peschka@wias-berlin.de}{dirk.peschka@wias-berlin.de} (D. Peschka)\par}
+\vspace{7pt}\hrule height .45pt\vspace{6pt}
+\begin{minipage}[t]{.247\textwidth}
+{\small\textls[125]{ARTICLE INFO}}\par\vspace{5pt}\hrule\vspace{6pt}
+\small\textit{Keywords}\\
+Inspection planning\\
+Hydrogen pipelines\\
+Fatigue crack growth\\
+In-line inspection\\
+Probability of detection\\
+Structural reliability
+\end{minipage}\hfill
+\begin{minipage}[t]{.713\textwidth}
+{\small\textls[125]{ABSTRACT}}\par\vspace{5pt}\hrule\vspace{6pt}
+\fontsize{9.5}{11.15}\selectfont
+An inspection schedule can meet an annual probability limit in every year counted from the baseline inspection yet exceed it in the twelve months before a visit. We ask how many return visits are needed when the limit applies to every rolling year. For a fixed schedule, we derive successive deadlines from events that no later inspection can prevent. A separate statistical test checks whether a candidate schedule attains the resulting lower bound on the visit count. We apply the method to an initial population of flaws in a simulated X65 hydrogen pipeline. With immediate repair and conditionally independent detection that improves as cracks grow, the longest admissible periodic interval on a quarterly grid falls from 30 to 24 months when the window moves. The illustrative limit is one flaw reaching a specified depth or fracture limit per 1,000 initial flaws in any year. A first test of seven unequally spaced returns was inconclusive. A revised schedule passed on six million fresh paths, supporting a minimum of seven returns over 40 years compared with 19 for periodic inspection. On those same paths, the 40-year probability was 26.24 per 1,000 for seven returns and 6.24 per 1,000 for periodic inspection. Optimizing nonperiodic return dates jointly against 40-year cumulative risk on 1,048,576 independent paths shows that 12 returns satisfy an illustrative 40-year cap of 10 per 1,000, 14 returns match the cumulative risk of 19 periodic visits while halving the rolling peak, and 19 nonperiodic returns cut 40-year risk to 3.19 per 1,000. Bridging the growth model to a phase-field Damk\"ohler kinetic transition confirms that the seven-return minimum holds for diurnal and intraday cycling ($f \le 0.01$~Hz) before falling to six and four returns at faster operational frequencies (0.1 and 1.0~Hz). These counts depend on the assumed growth and detection laws.
+\end{minipage}
+\par\vspace{7pt}\hrule height .45pt\vspace{6pt}
+\endgroup
+}]
+\thispagestyle{start}
+\section{Introduction}
+An operator who inspects a pipeline every 30 months may report two complete years of operation before the second inspection. The final twelve months before that inspection straddle a reporting boundary. If the rate at which flaws reach a critical size is rising, neither reporting year need contain the most adverse twelve months. A target stated only as an annual probability leaves the choice of window unresolved.
+
+This distinction matters when adapting a natural gas pipeline to hydrogen. Experiments on X65 steels show that the response to gaseous hydrogen varies with crack orientation relative to microstructural bands~\cite{ronevich}. Tests on pipeline welds and heat-affected zones also illustrate the need to identify the material region being assessed~\cite{drexler}. A growth curve on its own cannot tell an operator when to inspect. That decision also depends on which flaws remain after a baseline inspection and how much time elapses before another opportunity to remove them.
+
+\subsection{Relation to earlier work}
+Kethamukkala et al.~\cite{keth} studied probabilistic crack growth under random pressure fluctuations. Campari et al.~\cite{camp} investigated risk-based inspection of hydrogen technologies. Collina et al.~\cite{coll} combined a physical model with a Markov description to study monitoring of an existing pipeline after conversion. Yan et al.~\cite{yan} addressed the relation between undetected cracks and the time to the next electromagnetic acoustic inspection. These studies motivate a practical question. Can the definition of a year change the decision for the same flaws and inspection dates?
+
+Maljaars et al.~\cite{maljaars} distinguish several measures of life-cycle reliability in fatigue assessment. M\'arquez-Dom\'inguez and S{\o}rensen~\cite{annual} formulate both annual and cumulative reliability constraints for inspection planning. Here we vary the start of the annual window and determine which schedules remain feasible. Deodatis et al.~\cite{deodatis} used Bayesian analysis to choose unequal intervals for fatigue-sensitive structures subject to a minimum reliability requirement. Kim and Frangopol~\cite{kim} considered costs in scheduling inspections and monitoring of fatigue-sensitive structures. Bismut and Straub~\cite{bismut} studied adaptive planning for deteriorating structural systems. Morato et al.~\cite{morato} used a partially observable Markov decision process to update actions as information becomes available. Our question arises when dates must be fixed in advance. Given a rolling probability limit, can we rule out every schedule with fewer visits than a proposed plan? We seek a lower bound that requires no monetary valuation of a visit or a limit event.
+
+Two companion manuscripts address complementary layers of this problem. One companion~\cite{comp} derives sharp Markov--Krein moment bounds on failure probability when persistent flaw-level detectability heterogeneity is inferred from linked inspection records, illustrated on a 36-inch API~5L~X52 pipeline. A second companion~\cite{paper6} develops a coupled chemo-elastoplastic phase-field fatigue framework yielding a dimensionless Damk\"ohler kinetic transition across operational cycling frequencies. Here we study a distinct 24-inch X65 pipeline, hold the response law fixed while varying the annual window and optimising fixed inspection dates, quantify the joint rolling-annual versus cumulative Pareto frontier, and evaluate how frequency-dependent transport kinetics from Ref.~\cite{paper6} shift minimum return counts. We take dependence between visits as a record-free scenario input and distinguish an early exclusion bound on the first return from an interval certified across the entire operating horizon.
+
+\subsection{Approach}
+We first derive a lower bound on the number of visits, then check whether an explicit schedule attains it. We distinguish a proof for a finite set of simulated paths from a statistical test for the distribution that generated them. We next quantify sensitivity to dependence between inspections, delays and growth-rate uncertainty. Two experimental comparisons examine growth rates and sizing errors separately. Throughout, the event is a model limit reached by one initial flaw. It need not correspond to a leak or rupture.
+
+\section{An annual criterion for an initial flaw population}
+\subsection{Time origin and event probability}
+Let $X$ describe a randomly selected flaw and its environment at time zero. Let $T=T(X)$ be the time in years at which the flaw would reach the chosen limit without intervention. We inspect at time zero and then at dates $s_1,s_2,\ldots$. Repair removes a flaw immediately and permanently. Unrepaired flaws follow their original paths. No new flaws enter the population.
+
+Conditional on the path, let $W(X)$ be the probability that the flaw escapes repair at every inspection strictly before $T$. A tie is resolved in favour of the limit event. For any time interval $I$ define
+\begin{equation}
+ \mu(I)={\mathrm{E}}\!\left[W(X)\,\mathbf{1}_{\{T\in I\}}\right].
+ \label{measure}
+\end{equation}
+In a sample, the denominator is the number of flaws present before the baseline inspection. We retain this denominator even when many flaws have been removed. The resulting annual probability generally differs from the probability conditional on surviving to the start of the year. It also differs from the probability per kilometre of pipeline, which requires information about the number and spatial distribution of flaws.
+
+For an integer horizon $H$, define
+\begin{align}
+ M_{\rm fix}&=\max_{j=0,\ldots,H-1}\mu([j,j+1)),\label{fix}\\
+ M_{\rm roll}&=\sup_{0\leq u\leq H-1}\mu([u,u+1)).\label{roll}
+\end{align}
+The fixed windows start at anniversaries of the baseline inspection. A rolling window may start on any date. Since every fixed window is admissible in Eq.~\eqref{roll}, $M_{\rm fix}\leq M_{\rm roll}$. The comparison uses the same event measure in both expressions. The schedule determines the cumulative probability $C_H=\mu([0,H))$. Because the fixed years partition the horizon,
+\begin{equation}
+ M_{\rm roll}\le C_H=\sum_{j=0}^{H-1}\mu([j,j+1))\le H M_{\rm roll}.
+ \label{lifetime}
+\end{equation}
+Here risk refers to the probability of reaching a model limit per initial flaw. We assign no cost or consequence to that event.
+
+\fig{timeline}{The first return occurs at 2.5 years. The rolling window $[1.5,2.5)$ includes the end of the second fixed year and the beginning of the third. Every event in that window precedes the return.}{timeline}
+
+\subsection{What can be decided before the first return}
+Let $q_0(X)$ be the probability that the baseline inspection results in repair. The event measure under that inspection alone is
+\begin{equation}
+ B(I)={\mathrm{E}}\!\left[(1-q_0(X))\,\mathbf{1}_{\{T\in I\}}\right].
+ \label{baseline}
+\end{equation}
+Suppose the first subsequent inspection occurs at $d>0$. For either family of windows $\mathsf{I}$ in Eqs.~\eqref{fix} and \eqref{roll}, define
+\begin{align}
+ L_{\mathsf{I}}(d)&=\sup_{I\in\mathsf{I}}B(I\cap[0,d)),\\
+ U_{\mathsf{I}}&=\sup_{I\in\mathsf{I}}B(I).
+\end{align}
+Then the corresponding peak $M_{\mathsf{I}}$ satisfies
+\begin{equation}
+ L_{\mathsf{I}}(d)\ \leq\ M_{\mathsf{I}}\ \leq\ U_{\mathsf{I}}.
+ \label{bound}
+\end{equation}
+For $T<d$, the only possible intervention is the baseline inspection. For $T\geq d$, escape from all inspections implies escape from baseline. Thus within each window the contribution before $d$ is exact and the remaining contribution is between zero and the corresponding baseline-only probability. Taking suprema proves Eq.~\eqref{bound}. The argument uses no assumption about dependence between inspections. Omitting $T=d$ from the lower bound keeps it valid even if there is an atom at the return date.
+
+The lower bound increases or stays constant as $d$ increases, because each truncated window expands. If $L_{\mathsf{I}}(d)$ exceeds a target $p_*$, any schedule whose first return is at or after $d$ fails the criterion. No later inspection can remove an event that has already occurred. If $U_{\mathsf{I}}\leq p_*$, baseline alone suffices under the assumptions of the model. In the remaining cases the subsequent dates and the detection law matter.
+
+For a rolling assessment, a single window $[d-1,d)$ with $1\leq d\leq H$ can establish exclusion. For a fixed assessment with $2<d<3$, the interval $[2,d)$ gives a lower bound on the third year. A violation on either interval is sufficient for exclusion under its respective criterion. A value below the target on that interval does not establish feasibility. In particular, the window ending at $d$ need not maximise the rolling risk.
+
+\subsection{Removal at repeated inspections}
+Let $p_k$ denote the probability of detection given the crack dimensions at inspection $k$, including the baseline $k=0$. Let $r_k$ be the conditional probability of repair after detection. Under independent decisions given the path,
+\begin{equation}
+ W_{\rm ind}=\prod_{k:s_k<T}(1-p_k r_k), \qquad s_0=0.
+ \label{escape}
+\end{equation}
+For a sensitivity study with repair of every detection, we also assign one uniform random number to each flaw. Inspection $k$ detects the flaw when this number is below $p_k$. This construction gives
+\begin{equation}
+ W_{\rm shared}=1-\max_{k:s_k<T} p_k.
+\end{equation}
+At fixed marginal probabilities, the probability of at least one detection cannot be smaller than the largest individual probability. The shared variable attains this limit. Independence need not give the opposite extreme. We use these cases to test the consequences of repeated misses without assuming that either describes a field tool.
+
+\subsection{How many return visits are necessary?}\label{certificate}
+The first gap between visits need not determine all later gaps. We now allow the return dates to vary. We restrict attention to a fixed schedule on a finite grid $\mathsf{G}$ of possible return dates in $(0,H)$. A visit at time zero is mandatory and does not count towards the number of returns. For the scheduling proof we assume independent inspections conditional on each path, immediate repair of all detections and a fixed tool whose detection probability $p(s,X)$ is nondecreasing with time before the limit. The last assumption holds here because both crack dimensions grow and Eq.~\eqref{pod} increases with each.
+
+\subtitle{Proposition 1. Successive deadlines}
+Suppose every schedule satisfying the rolling target $q$ must have at least $k$ returns, with $s_i\leq d_i$ for $1\leq i\leq k$. Put $d_0=0$ and take $d_0<\cdots<d_k$ when $k>0$. Consider a closed time interval $J=[l,u]$ satisfying $d_k<l\le u<H$ and $u-l<1$. Define
+\begin{equation}
+ B_k(J)=\mathrm{E}\!\left[\mathbf{1}_{\{T\in J\}}
+       \prod_{i=0}^{k}\{1-p(d_i,X)\}\right].
+ \label{witness}
+\end{equation}
+If $B_k(J)>q$, a further return is necessary and its latest possible grid date is bounded by
+\begin{equation}
+ s_{k+1}\leq d_{k+1}=\max\{v\in\mathsf{G}:v<u\}.
+ \label{deadline}
+\end{equation}
+If no grid date satisfies this condition, the target is infeasible. The calculation below uses strictly increasing deadlines.
+
+\emph{Proof.} Consider a schedule with no further inspection strictly before $u$. Every event in $J$ occurs after the first $k$ returns. On each contributing path, earlier inspections have detection probabilities no larger than those at the corresponding deadlines. Multiplying the miss probabilities gives a contribution at least as large as Eq.~\eqref{witness}. The interval $J$ is contained in the admissible year starting at $\min(l,H-1)$. The rolling target is therefore violated, including when a visit coincides with $u$. This proves Eq.~\eqref{deadline}. The case $k=0$ starts the induction.
+
+We call $J$ a witness because it exhibits the events that force an additional visit. Restricting $J$ to times after $d_k$ is essential. For an event before $d_k$, an earlier visit might prevent the event whereas a visit at $d_k$ could not. Consequently one cannot infer that deferring all visits improves the entire schedule.
+
+\subtitle{Corollary 1. Minimum count and minimum peak}
+If $K$ successive witnesses force $K$ returns and a schedule with $K$ returns passes a separate scan of all rolling windows, the minimum count is $K$. The scan is necessary because some windows may cross a deadline. An unsuccessful scan by itself does not prove infeasibility.
+
+Now suppose the schedule at the $K$ deadlines has peak $m$. If the first $K$ witnesses each have mass greater than $m$, and a final witness after $d_K$ has mass $m$, then no schedule with at most $K$ returns has a smaller peak. Indeed, any candidate with peak strictly below $m$ must obey all $K$ deadlines by Proposition~1. On the final witness, those earlier or equal dates leave mass at least $m$, a contradiction. This argument establishes the optimum value without requiring uniqueness of the dates.
+
+\subtitle{Computation on a finite sample}
+For an event at $t_j$ in sorted order, we sum the weights of events in $(\max\{d_k,t_j-1\},t_j]$. The first and last included event times define a closed witness of span less than a year. On finding an excess we use the last grid date strictly before $t_j$. Among excesses giving the same deadline we retain the largest mass. After each deadline we multiply the surviving weights by the new miss probabilities. Each scan uses cumulative sums and precomputed window endpoints. After sorting, $K$ scans require order $Kn$ work for $n$ simulated paths. The final rolling scan includes events on both sides of each visit.
+
+We also search for the smallest peak achievable with seven returns by bisecting the trial target between 0.9 and 1.0 per 1,000. A lower endpoint requires at least eight returns. An upper endpoint admits a verified schedule with seven. We use 14 bisections to locate candidate dates, then test the equality condition in Corollary~1 directly. The certificate concerns the empirical distribution on the design sample. A new sample requires a new calculation.
+
+\subsection{How much dependence can a schedule tolerate?}\label{robust}
+The two inspection models above can be used to bound a wider class of joint laws without requiring linked field records (in contrast to the moment-based identification framework of Ref.~\cite{comp}, which infers persistent heterogeneity from repeated-inspection data). Suppose that conditional on each path, inspections are independent with probability at least $1-\rho$. In the remaining component, their dependence is arbitrary but their individual probabilities are unchanged. The mixing weight may vary by path up to $\rho$. This is a sensitivity model. In particular, $\rho$ is neither a correlation coefficient nor a fraction estimated from inspection records.
+
+Write $A_I$ and $S_I$ for the event masses with independent and shared detection, respectively, and repair of all detections. The largest mass in window $I$ over this class is
+\begin{equation}
+ A_I+\rho(S_I-A_I).
+ \label{robustmass}
+\end{equation}
+Indeed, escape in the arbitrary component cannot exceed $1-\max_k p_k$. Mixing the independent law with the shared uniform at weight $\rho$ attains the upper bound on every path simultaneously. The same mixture therefore maximises every window. These are potential detection outcomes along the uninspected trajectory, even though repair would end observation.
+
+For a schedule meeting the target $q$ under independence, the largest admissible weight is
+\begin{equation}
+ \rho_*=\min\left\{1,\inf_{I:S_I>A_I}
+                 \frac{q-A_I}{S_I-A_I}\right\}.
+ \label{criticalshare}
+\end{equation}
+An empty infimum is taken as infinity. Comparing only the two separate maxima can give the wrong answer because their windows need not coincide. In a finite sample, the start dates used for the rolling scan suffice for this calculation. Sliding a window until its first event cannot reduce the mass for any mixture weight.
+
+\subsection{Testing a count for the model distribution}\label{law}
+The deadlines in Proposition~1 apply to a probability distribution and to a finite sample. An optimum on a sample need not be the optimum for the distribution. To test a proposed count $K$ under the model, we freeze $K$ lower witnesses and a candidate schedule before drawing new paths. The witnesses and the candidate dates need not coincide. A lower witness may also be half-open with length one if its left endpoint exceeds the preceding deadline. Its right endpoint is excluded and the same proof applies.
+
+The upper test must cover all possible start times. Partition $[0,39]$ at spacing $\Delta=0.001$ years. For each mesh point $u$, test
+\begin{equation}
+ I_u^+=[u,\min(40,u+1+\Delta)).
+ \label{cover}
+\end{equation}
+The year beginning anywhere between $u$ and the next mesh point is contained in $I_u^+$. Thus 39,001 deliberately enlarged windows, including the final start, suffice for an upper test. A failed test on an enlarged window does not imply failure on a one-year window.
+
+For each required inequality let $Y_i\in[0,1]$ be the window indicator times the conditional escape weight on independent path $i$. For a lower witness use the deadline product in Eq.~\eqref{witness}. For an upper window use the candidate schedule's escape probability. We use a fixed product test for a bounded mean~\cite{betting},
+\begin{equation}
+ E_n(b)=\prod_{i=1}^{n}\{1+b(Y_i-q)\}.
+ \label{etest}
+\end{equation}
+For $b=0.18$, each factor is nonnegative and has expectation at most one under $\mathrm E[Y_i]\leq q$. For $b=-0.10$, the same argument applies under $\mathrm E[Y_i]\geq q$. Independence across paths gives $\mathrm E[E_n]\leq1$ under the corresponding null. Markov's inequality bounds the probability of $E_n\geq1/\alpha$ by $\alpha$. We use this calculation only on fresh independent draws. Scrambled quadrature points within a replicate are dependent.
+
+We accept a joint claim only when \emph{every} required test crosses its threshold. If the claim is false, at least one of its component inequalities is false. Passing the entire test then requires passing that specific test in error. This intersection--union argument~\cite{berger} bounds the error for the whole claim by $\alpha$, without assuming independent windows. It gives no licence to select individual successful windows after seeing the results.
+
+\section{Crack growth and inspection model}
+\subsection{Geometry, loading and random inputs}
+We consider a single external axial surface flaw in an X65 steel pipe with outside diameter $D=610$~mm and wall thickness $t=15.9$~mm. Its depth is $a$ and its surface length is $2c$. The maximum pressure is 10~MPa. Four identical cycles per day give 1,460 cycles per year. The minimum pressure varies between paths and remains fixed within each path. The load ratio is $R=p_{\min}/p_{\max}$. The reference hoop stress at maximum pressure is $\sigma=p_{\max}D/(2t)=191.82$~MPa.
+
+\begin{table}[!tb]
+\small
+\caption{Illustrative inputs. Each $Z_j$ is an independent standard normal variate. The two toughness medians refer to hydrogen and the air reference, respectively.}\label{inputs}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+Quantity & Distribution or definition\\\midrule
+Depth $a_0$ (mm) & $2\exp(0.40Z_1)$\\
+Aspect ratio $c_0/a_0$ & $5\exp(0.30Z_2)$\\
+Minimum pressure (MPa) & $5+0.5Z_3$, clipped to $[1,9.5]$\\
+Rate multiplier $X_C$ & $\exp(0.35Z_4)$\\
+Toughness ($\mathrm{MPa}\sqrt{\mathrm m}$) & $(100\text{ or }200)\exp(0.15Z_5)$\\
+Yield strength $\sigma_y$ (MPa) & $490\exp(0.05Z_6)$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The input distributions in Table~\ref{inputs} specify a numerical experiment. They have not been fitted to an operating line. When we vary the median depth, we keep the ratio $c_0/a_0$ fixed for each draw. A larger median depth therefore also implies longer flaws. The sensitivity is to this joint change in dimensions.
+
+\subsection{Stress intensity and limit event}
+We use the wide-plate form of the Newman--Raju surface-crack approximation~\cite{nr} with a common bulging multiplier $M_s$. The two stress intensities at maximum pressure are
+\begin{align}
+ K_a&=\sigma M_s F\sqrt{\pi a/Q}, \\
+ K_c&=K_a\sqrt{r}\,(1.1+0.35b^2),
+\end{align}
+where $r=\min(a/c,1)$, $b=a/t$ and $Q=1+1.464r^{1.65}$. The polynomial $F$ and bulging factor appear in Appendix~\ref{geometry}. The stress-intensity ranges are $(1-R)K_a$ and $(1-R)K_c$. Lengths are in metres when calculating stress intensity.
+
+The product of a plate solution and a bulging correction approximates a curved pipe. The same multiplier enters an approximate reference stress. We use a simplified assessment curve based on BS~7910~\cite{bs}. Assuming the X65 ultimate-to-yield strength ratio $\sigma_u/\sigma_y=531/448$ holds across draws gives the constant flow-stress cutoff $L_{r,\max}=(\sigma_y+\sigma_u)/(2\sigma_y)=(1+531/448)/2\simeq 1.093$. Write $L_r=\sigma M_s/\sigma_y$, $K_r=K_a/K_{\rm mat}$ and $\eta=\min(207\,\mathrm{MPa}/\sigma_y,0.6)$. We stop when either of the following bounds is reached
+\begin{align}
+ K_r&\leq \frac{0.3+0.7\exp(-\eta L_r^6)}{\sqrt{1+0.5L_r^2}},\\
+ L_r&\leq (1+531/448)/2,
+\end{align}
+or when $a$ reaches $0.8t$. A flaw at or beyond a limit at entry is assigned a life of one cycle, allowing a baseline repair. The depth criterion stops the calculation before penetration. The event probabilities therefore describe a screening limit rather than a specific physical failure mode.
+
+\subsection{Growth per pressure cycle}
+Let $k$ be the numerical value of the stress-intensity range in $\mathrm{MPa}\sqrt{\mathrm m}$ and $x=\sqrt{1000}\,k$ its value in $\mathrm{N/mm}^{3/2}$. The air reference $A$ in metres per cycle uses a two-stage mean curve~\cite{bs},
+\begin{equation}
+ A(k)=10^{-3}
+ \begin{cases}
+ 4.80\times10^{-18}x^{5.10},&x<196,\\
+ 5.86\times10^{-13}x^{2.88},&x\geq196.
+ \end{cases}
+\end{equation}
+We use the high-load-ratio curve for all draws, including the 50.1\% of simulated paths with $R<0.5$. This choice holds the reference law fixed across the pressure distribution.
+
+For hydrogen we use the two branches of a high-pressure master curve~\cite{san} with a partial-pressure correction motivated by Bortot et al.~\cite{bortot}. In the same units, define
+\begin{align}
+ g_1(k)&=3.5\times10^{-14}\frac{1+0.4286R}{1-R}k^{6.5}\sqrt{f/211},\\
+ g_2(k)&=1.5\times10^{-11}\frac{1+2R}{1-R}k^{3.66},\\
+ G(k)&=\max\{A(k),\min[g_1(k),g_2(k)]\}.
+\end{align}
+Here $f=10\exp[15.84\times10^{-6}\times10^7/(8.314\times293.15)]$ is the numerical fugacity in MPa, approximately 10.67. The reference fugacity is 211~MPa. Only the first branch changes with fugacity. We use the air rate as a lower limit to avoid predicting slower growth in hydrogen at small ranges. Figure~\ref{model} shows how this choice affects the curve.
+
+For each axis we evaluate the rate at its own range,
+\begin{equation}
+ \frac{\dd a}{\dd N}=X_C G((1-R)K_a),\quad
+ \frac{\dd c}{\dd N}=X_C G((1-R)K_c),
+ \label{rates}
+\end{equation}
+with $N$ in cycles. In air we replace $G$ by $A$. We omit a growth threshold and frequency effects. Applying the pressure correction to this X65 example is an extrapolation. The air comparison also changes the toughness distribution, so the difference between environments combines two effects.
+
+\fig{model}{Model inputs. (a) Growth rates at $R=0.5$ and $X_C=1$. The unscaled hydrogen curve omits the fugacity reduction. (b) Assumed probability of detection by electromagnetic acoustic inspection. The marked depth and length give a joint probability of 0.81.}{model}
+
+\subsection{Detection and repair}
+We represent the response of an electromagnetic acoustic transducer (EMAT) by a surface in depth and length. With $\Phi$ the standard normal distribution function, set
+\begin{equation}
+ p(a,2c)=\Phi\!\left(z+\frac{\ln(a/a_*)}{s}\right)
+ \Phi\!\left(z+\frac{\ln(2c/L_*)}{s}\right).
+ \label{pod}
+\end{equation}
+For an isolated pipe-body crack we use $a_*=0.20t=3.18$~mm and $L_*=40$~mm, drawing on a published performance specification~\cite{rosen}. A second scenario uses a liquid-coupled ultrasonic tool (UT), with $a_*=1$~mm and $L_*=20$~mm~\cite{ut}. UT serves as a comparison where liquid coupling is possible. Its availability during gas service is not assumed.
+
+The width $s=0.4$ sets how quickly detection improves with size. We round $\Phi^{-1}(0.90)$ to 1.2816 in the reference calculation. Taking $z=\Phi^{-1}(0.90)$ gives 0.90 for each factor at its reference dimension, hence 0.81 for the pair. A specification of 90\% detection for a crack of the stated dimensions would instead require $z=\Phi^{-1}(\sqrt{0.90})$ in this symmetric construction. We examine both interpretations. The product form, the width and the extrapolation to smaller flaws are modelling choices. The reference dimensions alone cannot identify them.
+
+In the main calculation every detected flaw is repaired immediately and permanently. For a separate sensitivity study, the measured depth must exceed a threshold $d_{\rm acc}$. A centred normal sizing error with standard deviation $\sigma_e$ then gives
+\begin{equation}
+ r_k=\Phi\!\left((a_k-d_{\rm acc})/\sigma_e\right),\quad
+ \sigma_e=\delta t/\Phi^{-1}(0.90).
+\end{equation}
+Thus 80\% of sizing errors lie within $\pm\delta t$. We compare $\delta=0.15$ with $0.20$, the latter corresponding to the tolerance in the cited EMAT specification for this wall thickness~\cite{rosen}. The calculation assumes errors independent of detection and of previous sizing errors, conditional on actual dimensions.
+
+\section{Numerical study}
+\subsection{Computing the event measure}
+We integrate Eq.~\eqref{rates} in log depth with 400 steps from the initial size to $0.8t$, stopping earlier if the assessment curve is reached. Appendix~\ref{geometry} gives the update. For a periodic schedule we evaluate the dimensions at $0,d,2d,\ldots$ before the limit and sum the resulting escape weights over events in each window. The horizon is $H=40$ years. Candidate intervals range from 0.25 to 40 years in steps of 0.25 years.
+
+Given a finite weighted sample, sort the event times and form the cumulative sum of their weights. The difference between two prefix sums gives the mass in a half-open interval. It suffices to test rolling windows starting at each event time up to $H-1$ and at $H-1$. Indeed, a nonempty window can slide right to its first included event or the last allowed start, whichever comes first, without losing an event. This computes the sample maximum without rounding event times to quarters.
+
+The first sample uses 300,000 independent normal vectors (seed 61). We reuse these vectors across scenarios. For the air comparison we shift the normals by $v=(1.5,0,0,1,0,0)$ to sample more short lives. Each shifted draw $Z$ receives the additional weight $\exp(-v^\mathsf{T}Z+v^\mathsf{T}v/2)$. The sum is divided by the original sample size.
+
+\subsection{Integrating out growth-rate scatter}
+The baseline bound can be estimated more precisely than a count of events in a narrow interval. Divide the two equations in Eq.~\eqref{rates}. The common multiplier $X_C$ cancels in $\dd c/\dd a$, so the crack shape at a given depth and the limiting depth are independent of $X_C$. At fixed remaining inputs, the time to that depth is $T=\tau/X_C$, where $\tau$ is the lifetime in years at $X_C=1$.
+
+Writing $\sigma_C$ for the standard deviation of $\ln X_C$, the conditional distribution is $F_\tau(u)=\Phi(\ln(u/\tau)/\sigma_C)$ for $u>0$ and $F_\tau(0)=0$. Hence for ordinary paths,
+\begin{equation}
+ B([\ell,u))=\mathrm{E}\!\left[(1-q_0)
+ \{F_\tau(u)-F_\tau(\ell)\}\right].
+ \label{integrate}
+\end{equation}
+For paths at a limit on entry we replace the difference by the indicator that one cycle lies in the interval. This calculation works because the baseline dimensions do not depend on $X_C$. A later detection generally depends on how far the crack has grown by that date.
+
+\subsection{Replication and numerical uncertainty}
+We use two independent sets of 16 scrambled Sobol samples with $2^{16}$ points each. The first set (seeds 23001--23016) estimates Eq.~\eqref{integrate} and checks decisions across separate samples. In the second (seeds 42100--42115) we apply both EMAT response surfaces to the same paths at six intervals near the decision boundary. We also evaluate UT at baseline alone. We pool the 1,048,576 paths of the second set before computing each maximum.
+
+For a specified window or a root calculated in each replicate we report the standard deviation across the 16 estimates divided by four. This standard error measures integration uncertainty. Maximising over windows can raise the sample peak through selection of a positive fluctuation. A standard error for a given year does not quantify that effect or the uncertainty in model inputs.
+
+\subsection{Schedule design and independent simulation checks}
+We design the initial set of nonperiodic schedules on 300,000 paths. The latest schedule places visits at the successive deadlines for a rolling cap of 1 per 1,000. We repeat the construction at caps of 0.9, 0.8, 0.7, 0.6 and 0.5. We evaluate those schedules on 16 new scrambles of $2^{16}$ points (seeds 77100--77115). We also recompute the deadlines on the pooled new sample to check how the required counts and dates change.
+
+After the minimax search, we fix four schedules for a larger comparison. They are the two-year schedule, the latest schedule, the seven-return minimax schedule and the schedule designed at 0.8 per 1,000. The last of these uses the stricter of the two caps yielding eight visits. The comparison uses 16 further scrambles of $2^{18}$ points (seeds 98113--98128). We report the peak after pooling all 4,194,304 paths and the number of separate scrambles whose peak exceeds 1 per 1,000. The count measures numerical sensitivity. It cannot estimate the probability of violating the criterion on an operating line.
+
+We test each schedule with shared detection and, separately, with independent detection but a fixed delay $\lambda$ of 30 or 90 days from inspection to repair. A detection prevents an event only if $s_k+\lambda<T$. We apply the same delay at baseline, so operation begins before those repairs are complete. All visits retain their planned dates. The immediate-repair optimality result does not apply to these variants.
+
+\subsection{Independent tests and a separate follow-up}
+We use 6.4 million independent draws from seed 83071564. We specify four claims before computing their test statistics. The first uses seven lower windows ending at 2.25, 6.25, 11, 16.75, 23, 30 and 40 years. For each successive window, the earlier visits are placed a quarter-year before the preceding endpoints. The upper test uses the seven-return minimax schedule selected on the design sample. The joint test level is 0.025.
+
+The second claim is that the eight-return schedule meets the target even for $\rho=0.03$ in Eq.~\eqref{robustmass}. The third combines rolling feasibility at two years, fixed-year feasibility at 2.5 years and the exclusions from $[1.25,2.25)$ and $[2,2.75)$. Each has level 0.01. The fourth tests whether the mass in $[12,13)$ alone exceeds the target under shared detection with every quarterly visit, at level 0.005. The sum of the four levels is 0.05. These tests address sampling error for the implemented numerical model, conditional on its parameters and the quality of the random number generator.
+
+After the first test proved inconclusive, we used its sample to explore 70 alternatives. We kept the first four minimax dates fixed. The fifth visit could fall at 19.25 or 19.5 years, the sixth from 24.25 to 25.75 and the seventh from 31.75 to 32.75, in quarter-year steps. We ranked these candidates on a 0.01-year mesh of window starts. We then fixed the best dates and repeated the seven lower tests and all enlarged upper windows as a single claim on a separate 6,000,000 paths (seed 51092387). This additional test has level 0.01. A union bound across both stages is 0.06. We report both stages.
+
+We subsequently compared the revised dates, the eight-return schedule and the two-year schedule on the same six million paths. This descriptive comparison adds no new hypothesis test. For each path we subtract the two-year escape weight from the alternative weight and set the difference to zero if $T\ge40$. Its sample standard deviation divided by the square root of the full path count gives the Monte Carlo standard error of the difference in $C_{40}$. We also split $C_{40}$ into four disjoint decades to locate the excess.
+
+\subsection{A check against measured X65 growth rates}
+We compare the growth law with the X65 base-metal trace reported by Ronevich et al.~\cite{doe}. For this comparison only, we use 21~MPa hydrogen, 295~K, $R=0.5$ and $X_C=1$. The tests ran at 1~Hz. We evaluate the fugacity expression at that pressure and temperature. We read the plotted C--L base-metal series at twelve integer ranges from 8 to 19$\ku$. Appendix~\ref{digitise} describes extraction from the published graph. The readings are graphical summaries of the same trace. They are neither independent specimens nor raw records. We cannot exclude overlap between the earlier data and the evidence used to construct the master curve.
+
+To examine the consequences of rate uncertainty separately, we multiply both growth rates by 0.5 and 1.5 on the design sample. The shape at a given depth is unchanged, so for a multiplier $g$ we use the original dimensions at time $gs$ for an inspection at $s$ and divide the original lifetime by $g$. Entry cases retain their one-cycle convention. The multipliers are illustrative and are not fitted to the graph.
+
+
+\subsection{External comparison of sizing and repair decisions}
+Battelle's study for the US Pipeline and Hazardous Materials Safety Administration~\cite{phmsa} reports averaged EMAT readings from pull tests alongside destructive measurements. From Table~5 of that report we select cold welds and hook cracks with a reported fracture depth and at least one numerical EMAT depth. We exclude features associated with the long lamination, stringers and unresolved features. For each anomaly identifier we use the deepest reported fracture and the largest numerical indication for each tool. We retain identifiers 1, 2, 5, 6, 8, 9, 10, 15, 17 and 19. Missing or below-specification readings do not enter the sizing comparison. We exclude the retrospective reinterpretation of three features in the report's Table~6.
+
+The EMAT readings use nominal thickness $t_n$, whereas fracture depths use measured thickness $t_m$. For reported percentages $e$ and $f_a$, the signed error in percentage points of measured wall is $\epsilon=e\,t_n/t_m-f_a$. We use the joint thicknesses in Appendix~A, Table~1 of the report. We compare both depths with cutoffs of $100d_{\rm acc}/15.9$ percent, with $d_{\rm acc}$ in mm. These hypothetical cutoffs give the same wall fractions as in the simulation. The pull tests did not apply these repair rules.
+
+The observations share flaws, tools and four pipe joints of Grade B, X46 and X52 steel. This comparison describes sizing conditional on a numerical indication. It cannot estimate detection probabilities for X65 pipe-body flaws. To investigate systematic undersizing without fitting these data, we vary the mean sizing error in the simulations from zero to $-0.15t$ in steps of $0.05t$, holding $\delta=0.20$ fixed.
+
+
+\section{Results}
+\subsection{How the definition of a year changes the decision}
+We set $p_*=0.001$ per initial flaw in a one-year window to illustrate the decision. All tabulated probabilities below are multiplied by 1,000. We start with the EMAT surface giving 81\% joint detection at the reference size, independent inspections and repair of all detections.
+
+\begin{table}[!tb]
+\small
+\caption{Pooled estimates per 1,000 initial flaws. The start of the highest rolling window is measured from baseline. The last column covers the entire 40-year horizon.}\label{peaks}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+$d$ (yr)&Fixed peak&Rolling peak&Start (yr)&40 years\\\midrule
+2.00&0.960&0.960&1.000&6.259\\
+2.25&0.960&1.200&1.250&8.338\\
+2.50&0.960&1.443&1.499&10.719\\
+2.75&1.376&1.665&1.750&13.191\\
+3.00&1.887&1.888&2.000&15.908\\
+3.25&1.887&2.109&2.250&18.689\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+At $d=2.5$ years, the second fixed year contains 0.960 events per 1,000 initial flaws and the third contains 0.941. Both lie below the target. But the twelve months starting near year 1.5 contain 1.443 events per 1,000 flaws (Table~\ref{peaks}). The return at 2.5 years removes many of the flaws that could have reached the limit during the second half of year three. The rolling window captures the months of elevated risk immediately before this intervention (Fig.~\ref{decision}).
+
+\fig{decision}{Independent EMAT inspections at 81\% joint detection at the reference size. (a) Pooled estimates for each interval, with the target at one event per 1,000 flaws. (b) Fixed-year probabilities at $d=2.5$ years. The horizontal segment marks the height of the rolling peak spanning parts of years two and three.}{decision}
+
+The fixed peak is unchanged as the interval increases from 2 to 2.5 years. The probability over 40 years nevertheless rises from 6.259 to 10.719 per 1,000. A decision based on the largest fixed-year probability alone would treat these schedules alike. An operator concerned with the total number of events over the service period would have a reason to distinguish them.
+
+\subsection{Excluding longer intervals}
+Table~\ref{prefix} evaluates the baseline contribution alone. The value for $[1.25,2.25)$ exceeds one. Any return at or after 2.25 years therefore misses the rolling target under the assumed baseline response. For the fixed criterion, the contribution from $[2,2.75)$ alone exceeds one in year three. This excludes every first return at or after 2.75 years. Neither conclusion requires periodic inspections or independence after baseline.
+
+\begin{table}[!tb]
+\small
+\caption{Baseline misses reaching the limit in selected intervals. Estimates and standard errors (SE) per 1,000 initial flaws use Eq.~\eqref{integrate} and the first set of scrambles.}\label{prefix}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Interval (yr)&Window&Estimate&SE\\\midrule
+$[1,2)$&Second year&0.9526&0.00047\\
+$[1.25,2.25)$&Rolling&1.1903&0.00050\\
+$[1.5,2.5)$&Rolling&1.4281&0.00054\\
+$[2,2.5)$&Part of year three&0.8328&0.00032\\
+$[2,2.75)$&Part of year three&1.3355&0.00050\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Together with the full schedules in Table~\ref{peaks}, these exclusions give the longest intervals on the quarterly grid, 2 years for rolling windows and 2.5 years for fixed years. The exclusions use the same windows even for later returns. They do not require the peak of a periodic schedule to increase monotonically with its period.
+
+For finer resolution, we solved $B([d-1,d))=p_*$ between 1.5 and 2.5 years and $B([2,d))=p_*$ between 2 and 3 years in each replicate. The mean crossings were 2.0501 years (SE 0.0005) and 2.5863 years (SE 0.0002), respectively. These are crossings for particular windows. A search for an optimum over continuous dates would also need to check every other window and the entire subsequent schedule.
+
+The pooled and conditional estimates differ because they use different samples and estimators. In particular, Table~\ref{prefix} integrates out $X_C$ and evaluates a specified interval, whereas Table~\ref{peaks} selects a peak from simulated lifetimes. In the first set of 16 separate samples, one fixed peak exceeded the target at $d=2.5$. At $d=2$ all 16 rolling peaks were below the target and at $d=2.25$ all 16 were above it. For the third fixed year at $d=2.5$, the second set gave a standard error of 0.0068 per 1,000. These results give stronger evidence for rejecting 2.5 years under the rolling criterion than for accepting it under the fixed criterion.
+
+\subsection{A minimum of seven returns on the design sample}
+At the rolling target of 1 per 1,000, seven successive witnesses force at least seven returns (Table~\ref{cert}). A scan of the full schedule at those deadlines gives a peak of 0.9980 per 1,000. Thus seven returns are sufficient and six cannot suffice for these paths. A two-year schedule requires 19 returns before year 40.
+
+\begin{table}[!tb]
+\small
+\caption{Minimum count and minimax peak on the design sample. Each pair of columns gives a deadline in years and the mass per 1,000 that forces it. Row eight gives the terminal mass after all seven minimax dates.}\label{cert}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}crrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Target of 1 per 1,000}&\multicolumn{2}{c}{Minimax test}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Return&Date&Mass&Date&Mass\\\midrule
+1&2.00&1.20475&1.75&0.97037\\
+2&5.50&1.07451&5.25&1.00620\\
+3&10.00&1.00173&9.25&0.95079\\
+4&15.00&1.02212&14.00&0.92825\\
+5&20.50&1.01247&19.25&0.94032\\
+6&27.00&1.01991&24.25&0.94054\\
+7&32.50&1.00182&31.75&0.94676\\
+8&---&---&---&0.92181\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Moving the first return forward by one quarter and adjusting the six later dates reduces the peak to 0.92181 per 1,000. The last witness spans approximately years 38.9583 to 39.9582. It contains exactly the events in the highest rolling window for this schedule. Every earlier witness has greater mass, the smallest being 0.92825. By Corollary~1, no schedule with at most seven returns can reduce the peak further on this sample and grid. The proof uses unrounded event times and weights. The archive gives each witness and a direct recalculation of its mass.
+
+For design caps of 1.0 down to 0.5 per 1,000 in steps of 0.1, the minimum counts are 7, 8, 8, 9, 10 and 11. Repeating the optimisation on the separate pool of 1,048,576 paths gives the same counts at all six caps. The dates change. At the original target the last deadline moves from 32.5 to 33.75 years. Holding the original latest schedule fixed gives a pooled peak of 0.9996 per 1,000 on this sample.
+
+\fig{schedules}{Fixed schedules evaluated on fresh simulations. (a) Each mark is one return after baseline. The periodic schedule repeats every two years. The latest and minimax schedules each use seven returns. The eight-return schedule was designed at 0.8 per 1,000. (b) Diamonds show peaks after pooling all paths. Dots show peaks from individual scrambles. The dashed line is the target of 1 per 1,000.}{schedules}
+
+\subsection{How fewer visits affect cumulative probability}
+On the larger independent sample the two seven-return schedules have similar pooled peaks to the two-year schedule (Fig.~\ref{schedules}). Their cumulative probabilities are much larger (Table~\ref{confirm}). The minimax schedule reduces the number of returns by 12 but raises the cumulative probability by a factor of 4.14. A rule that penalises only the worst year permits elevated probabilities in many other years.
+
+\begin{table}[!tb]
+\small
+\caption{Independent comparison on 4,194,304 paths. Probabilities are per 1,000 initial flaws. The final column counts replicates exceeding the target out of 16.}\label{confirm}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Schedule&Returns&Rolling peak&40 years&Above\\\midrule
+Periodic&19&0.953&6.238&0\\
+Latest&7&0.997&27.286&16\\
+Minimax&7&0.961&25.834&8\\
+Eight returns&8&0.817&21.919&0\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The latest schedule has a pooled peak just below the target even though every separate replicate exceeds it. This is possible because each replicate can peak at a different time. If $b_r(u)$ is the mass in the year starting at $u$ in replicate $r$, then
+\begin{equation}
+ \sup_u\frac{1}{16}\sum_r b_r(u)
+ \leq\frac{1}{16}\sum_r\sup_u b_r(u).
+\end{equation}
+For the minimax schedule, eight replicates exceed the target. The eight-return schedule at 1.75, 4.75, 8.5, 12.75, 17.75, 22.75, 27.75 and 32.75 years gives a wider margin. These dates still leave a cumulative probability 3.51 times that of the two-year schedule.
+
+A 30-day delay raises the pooled rolling peak of the two-year schedule from 0.953 to 1.031 per 1,000. The eight-return schedule reaches 0.824 with the same delay. With a 90-day delay even that schedule reaches 1.083, with its highest window starting near time zero. Events before baseline repairs are complete contribute to this result. Under shared detection the four pooled peaks range from 3.746 to 4.638. None of the four schedules is robust to that dependence assumption.
+
+
+\subsection{Which conclusions survive independent testing?}
+The seven lower witnesses in the first independent test have estimated masses between 1.107 and 1.203 per 1,000. The difficulty lies in the upper test. The original minimax schedule has a sample peak of 0.976 per 1,000, yet 35 of the 39,001 enlarged windows give insufficient evidence. The smallest log product is 2.877 for the window starting at 38.733 years. The required value is $\ln(40)=3.689$. The joint test therefore leaves the seven-return claim unresolved. It does not show that the schedule violates the target.
+
+The three other claims pass. Table~\ref{audit} gives the least favourable test statistic for each claim. The periodic comparison retains the 24-month rolling and 30-month fixed results. The eight-return schedule passes even at a 3\% weight on an arbitrary dependence structure with unchanged marginal detection probabilities. Under fully shared detection, the estimated mass in year 13 is 1.805 per 1,000 even with all 159 quarterly returns. Removing visits cannot increase the maximum detection probability along a path. Thus this single window excludes every subset of quarterly visits under that law.
+
+\begin{table}[!tb]
+\small
+\caption{Tests of joint claims for the numerical model. Each row passes only if its smallest log product exceeds the stated cutoff. The final row uses entirely new paths.}\label{audit}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Claim&Tests&Minimum&Cutoff\\\midrule
+Original seven&39,008&2.88&3.69\\
+Eight, $\rho=0.03$&39,001&42.11&4.61\\
+Periodic comparison&39,043&24.25&4.61\\
+Shared, quarterly&1&897.28&5.30\\
+\midrule
+Revised seven&39,008&13.05&4.61\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The exploratory search kept the first four visits at 1.75, 5.25, 9.25 and 14 years and moved the last three to 19.5, 25.75 and 32.5 years. These dates differ from the empirical minimax solution in Table~\ref{cert}. In the separate six-million-path follow-up, all seven lower witnesses and all 39,001 enlarged upper windows pass. The smallest lower and upper log products are 87.81 and 13.05, respectively, against a cutoff of 4.61. Figure~\ref{uncertainty}a shows where the upper test has the least margin.
+
+The revised schedule has an estimated rolling peak of 0.961 per 1,000 and a 40-year probability of 26.239 per 1,000. The separate test supports seven as the minimum return count under the numerical law at the 0.01 test level. It does not show that the revised dates minimise the peak or that the original schedule violates the target. For example, on the original 300,000 design paths the revised peak is 1.025 per 1,000. The empirical and distributional questions have different answers for some schedules.
+
+\fig{uncertainty}{(a) Log product minus the required log threshold for each enlarged window. Positive values support the upper test. Values above 60 are clipped. The schedules use different independent samples. (b) Sensitivity of the original seven-return, eight-return and two-year schedules on the first independent sample. The dashed horizontal line marks the target.}{uncertainty}
+
+\subsection{When do the extra events occur?}
+The revised seven-return schedule and two-year inspection have similar annual peaks on the same six million paths (Table~\ref{lifetable}). The 40-year difference is 20.003 per 1,000 initial flaws, with a paired Monte Carlo standard error of 0.024 per 1,000. The ratio of cumulative probabilities is 4.21. The final two decades account for 63.4\% of the difference. After the last visit at year 32.5 under the revised schedule, the two-year schedule still provides three opportunities for repair.
+
+\begin{table}[!tb]
+\small
+\caption{Paired comparison on the six million follow-up paths. Each decade contributes to the 40-year probability. All entries are per 1,000 initial flaws. The two-year schedule has 19 returns. The other schedules have seven and eight.}\label{lifetable}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Measure&Two-year&Revised seven&Eight\\\midrule
+Rolling peak&0.951&0.961&0.816\\
+$[0,10)$&3.036&5.101&4.430\\
+$[10,20)$&1.324&6.573&5.643\\
+$[20,30)$&1.025&6.869&5.758\\
+$[30,40)$&0.850&7.696&6.093\\
+\midrule
+40 years&6.236&26.239&21.924\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Joint rolling-annual and cumulative trade-off}
+To quantify the trade-off between visit count and 40-year cumulative probability under the rolling limit of 1 per 1,000, we optimised nonperiodic return dates on the 300,000-path design sample for $K\in\{8,9,10,11,12,14,16,19\}$ returns by coordinate descent, minimising $C_{40}$ subject to a design rolling cap of 0.95 per 1,000 (retaining the certified revised schedule for $K=7$). We then froze all resulting schedules and evaluated them alongside periodic 2-year ($K=19$) and 1.5-year ($K=26$) schedules on 16 independent scrambled Sobol replicates totalling 1,048,576 fresh paths (Table~\ref{paretotab} and Fig.~\ref{paretofreq}a).
+
+\begin{table}[!tb]
+\small
+\caption{Joint annual--cumulative Pareto schedules validated on 1,048,576 independent Sobol paths (16 replicates of $2^{16}$). Entries give pooled rolling peak, replicates exceeding 1.0 out of 16, and pooled 40-year probability with replicate standard error (all per 1,000 initial flaws).}\label{paretotab}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Schedule&$K$&Rolling peak&Above&40-year $C_{40}$\\\midrule
+Revised 7&7&0.955&16&$26.261\pm0.038$\\
+Pareto 8&8&0.998&14&$17.916\pm0.028$\\
+Pareto 9&9&0.912&7&$14.568\pm0.025$\\
+Pareto 10&10&0.791&0&$12.139\pm0.026$\\
+Pareto 11&11&0.675&0&$10.186\pm0.020$\\
+Pareto 12&12&0.599&0&$8.635\pm0.021$\\
+Pareto 14&14&0.447&0&$6.353\pm0.018$\\
+Pareto 16&16&0.369&0&$4.753\pm0.016$\\
+Pareto 19&19&0.265&0&$3.188\pm0.014$\\
+\midrule
+Periodic (2 y)&19&0.952&0&$6.238\pm0.009$\\
+Periodic (1.5 y)&26&0.504&0&$2.828\pm0.005$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\fig{pareto_freq}{(a) Joint rolling-annual versus 40-year cumulative Pareto frontier validated on 1,048,576 fresh Sobol paths, compared with two-year periodic inspection ($K=19$). (b) Minimum return visits $K_{\min}$ certified by Proposition~1 across operational cycling frequencies via the phase-field Damk\"ohler transition of Ref.~\cite{paper6} on 300,000 paths.}{paretofreq}
+
+Adding a single return optimised for cumulative risk ($K=8$) lowers $C_{40}$ from 26.26 to 17.92 per 1,000, compared with 21.92 for the earlier uniform-cap eight-return plan. From $K=10$ onwards every one of the 16 independent replicates remains below 1.0 per 1,000. Under an illustrative joint criterion requiring both $M_{\rm roll}\le 1.0$ and $C_{40}\le 10$ per 1,000, 12 nonperiodic returns achieve $M_{\rm roll}=0.599$ and $C_{40}=8.635\pm0.021$, saving seven visits relative to periodic two-year inspection. Fourteen nonperiodic returns ($C_{40}=6.353\pm0.018$, $M_{\rm roll}=0.447$) nearly match the 40-year probability of 19 periodic visits while more than halving the rolling peak, and 19 nonperiodic returns cut both cumulative risk ($3.188$ vs.\ $6.238$) and rolling peak ($0.265$ vs.\ $0.952$) dramatically relative to uniform two-year spacing.
+
+\subsection{Where repeated misses become decisive}
+Equation~\eqref{criticalshare} gives estimated limiting mixture weights of 0.81\% for the original seven-return schedule, 5.10\% for the eight-return schedule and 23.13\% for the two-year schedule on the first independent sample. These are exploratory sample thresholds. Only the specified 3\% test for the eight-return schedule forms part of the joint tests in Table~\ref{audit}.
+
+The two-year schedule in Fig.~\ref{uncertainty}b illustrates why the location of the peak matters. Its worst year under independence starts close to year one. With no intervening inspection before the two-year return, dependence has little effect on that window. The window that first limits the mixture weight instead starts near year 13. Its estimated mass rises from 0.184 per 1,000 under independence to 3.713 under shared detection. A schedule with a small apparent margin at the first return can therefore tolerate more dependence than an alternative whose peak occurs after several visits.
+
+
+\subsection{What the detection specification changes}
+Raising the joint probability at the reference size from 81\% to 90\% lowers the pooled rolling peak at 2.5 years from 1.443 to 0.731 per 1,000. At three years, the new estimates are 0.994 for fixed years and 0.995 for rolling windows. The 300,000-path estimate for the fixed peak is 1.005. Rounding either calculation to one event per 1,000 conceals the disagreement.
+
+\fig{bounds}{Baseline misses with the growth multiplier integrated out in the 300,000-path sample. (a) Mass in the year ending at the first return. (b) Mass in $[2,3)$ for a return at three years. Each curve changes the joint detection probability at the reference dimensions while holding the width $s$ fixed. The dashed horizontal line marks the target.}{bounds}
+
+With $s=0.4$, the conditional estimate for $[2,3)$ at 90\% joint detection is 0.99845 (SE 0.00041) per 1,000 in the second set of scrambles. At 81\% it is 1.8951. For a fixed width, raising $z$ increases both factors in Eq.~\eqref{pod}. Thus $B([2,3))$ decreases with $z$. Solving for equality with the target gives a joint probability of 89.984\% (SE 0.004 percentage points). The difference from 90\% is only 0.016 percentage points. This value applies to the third year alone and is sensitive to the assumed width (Fig.~\ref{bounds}). A nominal tool specification cannot resolve a difference of this kind without information about the rest of the detection surface.
+
+\subsection{Repeated misses and the baseline-only alternative}
+With the shared detection variable, the two-year fixed peak in the 300,000-path sample rises from 0.970 in year two to 3.749 in year 14. Even quarterly inspections give a peak of 1.861. None of the 160 tested intervals meets the fixed target under this dependence model. The grid provides no evidence that a shorter interval would suffice.
+
+With EMAT at baseline alone, the fixed and rolling peaks in the same sample are 6.392 and 6.524. For the illustrative UT surface, the pooled baseline-only peaks are 0.792 and 0.807. Under the latter assumptions the upper bound in Eq.~\eqref{bound} already meets both targets. No return is required by these criteria within 40 years. Yet the fixed peak occurs in year 38 and the cumulative probability is 19.252 per 1,000. An annual target places no comparable limit on that cumulative probability.
+
+\subsection{Sensitivity to growth, geometry and repair}
+Without inspection the fixed peak in hydrogen is 15.993 per 1,000, compared with 0.351 for air. The corresponding 40-year probabilities are 0.4396 and 0.00662 per initial flaw. In the hydrogen sample, 298,352 of 300,000 uninspected paths eventually reach the depth cutoff first, 1,644 reach an assessment boundary first and four start at a limit. These counts include events beyond year 40.
+
+\begin{table}[!tb]
+\small
+\caption{Peak fixed-year probabilities per 1,000 initial flaws for independent two-year EMAT inspections. Each row changes one assumption in the 300,000-path calculation.}\label{sens}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Assumption&Peak&Year\\\midrule
+Reference case&0.970&2\\
+Median initial depth 1 mm&0.082&38\\
+Median initial depth 3 mm&4.191&2\\
+$\sigma_C=0.20$&0.756&2\\
+$\sigma_C=0.50$&1.329&2\\
+No fugacity reduction in $g_1$&3.557&8\\
+Outside diameter in bulging factor&0.959&2\\
+Inside diameter in hoop stress&0.482&2\\
+No bulging factor in $K_a,K_c$&0.547&2\\
+Detection width $s=0.2$&3.519&28\\
+Detection width $s=0.6$&1.276&2\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Changing the initial size distribution can move the peak by decades (Table~\ref{sens}). With a median depth of 1~mm, more flaws escape the first inspection but many grow slowly. Repeated opportunities to detect them shift the balance between escape and growth. A narrow detection surface also leaves small flaws with very low detection probabilities for many years. This accounts for a late peak even with independent inspections.
+
+At a repair threshold of 2~mm, the fixed peak rises to 2.383 for $\delta=0.15$ and 3.215 for $\delta=0.20$. At 4~mm the corresponding values are 6.390 and 6.672. At 6~mm their order reverses, to 11.373 and 10.633. A wider error distribution can bring more subthreshold flaws above the repair threshold as well as push larger ones below it. The model assigns no cost to unnecessary repairs, so this reversal cannot establish an advantage for less precise sizing.
+
+\subsection{How the growth law compares with the X65 trace}
+At 21~MPa, the predicted rate exceeds the plotted base-metal trace at 11 of 12 sampled ranges (Fig.~\ref{ratecheck}a). The model-to-trace ratio ranges from 0.97 to 2.14, with a median of 1.81. Changing the extraction strip from five pixels to three or seven gives medians of 1.82 and 1.81. This comparison shows a systematic difference over most of the sampled range. It cannot establish the pressure dependence of the discrepancy.
+
+\fig{growth_check}{(a) Model rates at the conditions of the reported X65 tests~\cite{doe}. Symbols show median graph readings. Vertical lines span the selected trace pixels and do not represent confidence intervals. (b) Separate sensitivity calculation on the 300,000 design paths for two-year inspections and the original seven- and eight-return schedules.}{ratecheck}
+
+At 10~MPa, halving both growth rates reduces the original seven-return peak from 0.922 to 0.200 per 1,000. Increasing both rates by half raises it to 2.416. The eight-return schedule reaches 2.004 in the latter case. These changes are much larger than the margins in the numerical tests. The evidence for a visit count under a specified growth law cannot resolve whether that law represents an operating pipeline.
+
+To connect these empirical rate variations to crack-tip hydrogen transport physics, we apply the dimensionless Damk\"ohler transition derived from coupled chemo-elastoplastic phase-field simulations in Ref.~\cite{paper6}. With crack-tip Damk\"ohler number $\Pi(\Delta K,f)=D_L/[f\,r_p(\Delta K)^2]$, cyclic plastic radius $r_p=(\Delta K/(2\sigma_{y0}))^2/(3\pi)$ ($\sigma_{y0}=448$~MPa, $D_L=1.27\times 10^{-2}$~mm$^2$/s), and Hill saturation factor $s(\Pi)=\Pi^k/(\Pi^k+\Pi_c^k)$ ($\Pi_c=2.222$, $k=0.450$), the frequency-dependent growth law interpolates smoothly in log-rate between air $A(\Delta K)$ and the saturated hydrogen curve $G(\Delta K)$ via $G_{\rm freq}(\Delta K,f)=A(\Delta K)[G(\Delta K)/A(\Delta K)]^{s(\Pi)}$. Table~\ref{freqtab} and Fig.~\ref{paretofreq}b evaluate this transition on the 300,000 design paths while holding the annual cycle count fixed at 1,460 cycles/year. At slow diurnal or six-hourly pressure cycling ($4.63\times 10^{-5}$~Hz), hydrogen saturates the fracture process zone and both the longest periodic interval (24 months) and minimum count ($K_{\min}=7$) match the frequency-independent baseline. At intraday line-packing ($0.01$~Hz) the longest periodic rolling interval extends to 30 months while $K_{\min}$ remains 7; under faster operational swings ($0.1$~Hz) and compressor pulsations ($1.0$~Hz), diffusion starvation reduces $K_{\min}$ to 6 and 4 returns and extends periodic intervals to 51 and 111 months, respectively, whereas the air limit requires baseline inspection alone ($K_{\min}=0$).
+
+\begin{table}[!tb]
+\small
+\caption{Effect of operational cycling frequency via the Damk\"ohler transition of Ref.~\cite{paper6} on the 300,000-path design sample (1,460 cycles/year). $d_{\max}$ is the longest admissible periodic rolling interval and $K_{\min}$ is the Proposition~1 minimum return count.}\label{freqtab}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Regime&$P_f(40\text{ y})$&$d_{\max}$ (mo)&$K_{\min}$&2-y peak\\\midrule
+Master curve (sat.)&0.440&24&7&0.970\\
+Daily ($4.63\times 10^{-5}$~Hz)&0.438&24&7&0.916\\
+Intraday ($0.01$~Hz)&0.422&30&7&0.483\\
+Fast ($0.1$~Hz)&0.389&51&6&0.096\\
+Compressor ($1.0$~Hz)&0.295&111&4&0.010\\
+In-air limit&0.007&480&0&0.000\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+
+\subsection{What the pull tests reveal about sizing}
+The ten selected seam anomalies yield ten numerical depths for tool M and seven for tool N. All 17 readings fall below the corresponding destructive maximum (Fig.~\ref{sizing}a). The median difference is $-17.31$ percentage points of measured wall. Restricting the comparison to depths below 80\% of the wall leaves 13 readings with a median difference of $-16.25$ points. Excluding the four identifiers with multiple listed components (5, 6, 10 and 19) leaves 11 readings, all below the corresponding destructive depth.
+
+\fig{sizing}{Sizing evidence and its implications for a hypothetical repair rule. (a) Seventeen tool--anomaly comparisons from the Battelle pull tests~\cite{phmsa}. The diagonal denotes agreement. Both axes use measured wall thickness. (b) Separate simulations with independent two-year inspections and three repair thresholds. The undercall is the imposed mean shortfall as a fraction of the X65 wall. No parameters were estimated from panel (a).}{sizing}
+
+At a cutoff of 12.58\% of wall thickness, all 17 readings and reference depths would trigger repair. At 25.16\%, two of the 17 readings would fall below the cutoff despite a reference depth above it. At 37.74\%, seven of the 14 eligible comparisons would fall below it. All seven come from the same X52 joint, 16-38. The observed fraction therefore gives little information about performance across joints. Allowing half a percentage point for rounding each published depth and 0.0005~in. for measured wall thickness changes the possible counts to one or two at the middle cutoff and six or seven at the highest. The two borderline readings are tool N on feature 15 and tool M on feature 10. The nonuniform crack profiles and use of maximum fracture depth also limit any inference about instrument bias.
+
+The consistently low readings motivate a test of the centred error model. In the X65 calculation, shifting the mean error from zero to $-0.10t$ at a 4~mm threshold raises the two-year schedule's rolling peak from 6.674 to 9.891 per 1,000 (Fig.~\ref{sizing}b). This sensitivity concerns a different repair rule from the one used to prove the seven-visit result. A policy of repairing every detection makes sizing error irrelevant to removal.
+
+
+\section{Discussion}
+\subsection{Which evidence matters for a decision?}
+A first question for an inspection programme is whether even perfect detection at the next visit would come too late. In the example at 2.5 years, the rolling criterion fails on the events accumulated before that visit. Changing the tool used at the return, or obtaining better information on dependence between later inspections, cannot change those events. An earlier return, better baseline detection or a change in operating conditions could affect them.
+
+The converse requires care. A return at two years leaves the peak below the target under independence, yet the same schedule performs poorly when the same flaws tend to escape inspection. The early bound and the full calculation answer different questions. A comparison of repeated inspections becomes particularly useful when the early bound is below the target and the baseline-only upper bound is above it.
+
+\subsection{Choosing the objective before choosing the dates}
+The seven-return result illustrates a limitation of a peak-only criterion. After several successful opportunities for removal, fewer of the original flaws remain at risk. The growing gaps between visits reflect this depletion. If new flaws enter the population, the same widening of gaps may be unjustified. By Eq.~\eqref{lifetime}, a limit of 1 per 1,000 in any year permits up to 40 per 1,000 over 40 years. Table~\ref{paretotab} shows how imposing a joint lifetime cap reshapes the schedule cleanly: an illustrative cap of 10 per 1,000 over 40 years excludes the seven- and eight-return peak-only schedules, yet 12 nonperiodic returns satisfy both criteria ($C_{40}=8.64$, $M_{\rm roll}=0.60$)---seven fewer visits than periodic two-year inspection---while 14 nonperiodic returns match periodic two-year cumulative risk at less than half the rolling peak. Because coordinate descent yields feasible upper bounds on the joint minimum count, proving exact lower bounds under simultaneous annual and cumulative caps remains a natural theoretical extension.
+
+The certificate is conditional on monotone detection along a path. A change of tool, a loss of access or a change in crack orientation could make a later inspection less effective. The proof also compares fixed schedules. It makes no claim about a policy that chooses its next visit after observing the previous inspection.
+
+\subsection{Limits of transfer to operating pipelines}
+The changes in Table~\ref{sens} exceed the changes due to step refinement in Appendix~B. Roughly half of the initial draws have $a/c<0.2$. Long shallow flaws warrant particular scrutiny when a plate solution is transferred to a pipe. Changing the stress convention or the curvature correction substantially changes the estimates in Table~\ref{sens}. A geometry-specific stress-intensity solution and a consistent reference stress should be checked over the evolving range of crack shapes before any field application.
+
+The growth model omits changes in load sequence, residual stress and material variation along the crack front. Crack initiation and interactions between flaws would change the population at risk. In particular, a delay between baseline detection and repair would invalidate the assumption that all baseline repairs precede the first event. The 90-day delay illustrates how this can shift the peak towards the start of operation.
+
+Independent testing should distinguish the three parts of the calculation. A test of the growth law requires pressure histories and crack dimensions measured over time. For example, a UK project monitored a manufactured internal flaw in vintage X52 pipe during hydrogen cycling using time-of-flight diffraction~\cite{sgn}. Such measurements could test a growth prediction for that specimen. They cannot establish the detection surface for external X65 flaws. A separate blind inspection trial would require independently characterised flaws, including misses, with joint depth and length coverage. Finally, a test of the annual decision would require a baseline population, dated repairs and independently established limit events or censoring dates. No such validation is assumed here.
+
+\section{Conclusions}
+For the simulated X65 cohort, a 30-month schedule satisfies a fixed-year target yet exceeds the rolling target by about 44\%. The difference comes from events concentrated before the first return. The longest periodic interval meeting the rolling criterion on the tested grid is 24 months.
+
+Unequal intervals give a minimum of seven returns on the design sample. A fixed-sample test of the same count under the numerical distribution was initially inconclusive. After revising the last three dates, a separate test on six million fresh paths supported the count at the 0.01 level. The result assumes immediate repair, independent detection and a fixed population of initial flaws.
+
+The minimum count under an annual cap alone does not identify a preferred operating schedule. On the follow-up sample, the revised seven-return schedule had 4.21 times the cumulative probability of two-year inspection. Optimising nonperiodic return dates jointly against cumulative risk resolves this tension: on 1,048,576 independent paths, 12 nonperiodic returns satisfy an illustrative 40-year cap of 10 per 1,000 (saving seven visits relative to periodic inspection), 14 match the cumulative risk of 19 periodic visits at less than half the rolling peak, and 19 nonperiodic returns halve 40-year risk. Bridging the growth model to the phase-field Damk\"ohler transition of Ref.~\cite{paper6} confirms that the seven-return minimum holds for diurnal and intraday cycling ($f\le 0.01$~Hz) before falling to six and four returns at faster operational frequencies. An operating decision requires a lifetime criterion alongside the annual one and independent evidence about growth kinetics, detection and repair timing.
+
+\section*{CRediT authorship contribution statement}
+\textbf{Kingsley C. Nwokebirinwa:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Visualization, Writing -- original draft, Writing -- review \& editing.
+\textbf{Dirk Peschka:} Conceptualization, Methodology, Supervision, Writing -- review \& editing.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Data and code availability}
+The accompanying repository (\url{https://github.com/kingsleynwoke/hydrogen-inspection-windows}) contains the simulation code, unit test suite, numerical results, schedule certificates, Pareto and frequency-bridge scripts, and figure scripts. The archive includes derived measurements from Refs.~\cite{doe,phmsa} and documents how to reproduce the extraction. All event times and schedule evaluations are simulated.
+
+\appendix
+\section{Geometry and integration}\label{geometry}
+For the wide-plate approximation the deepest-point polynomial is
+\begin{align}
+ F={}&1.13-0.09r+\left(-0.54+\frac{0.89}{0.2+r}\right)b^2\nonumber\\
+ &+\left(0.5-\frac{1}{0.65+r}+14(1-r)^{24}\right)b^4.
+\end{align}
+We use $Z=4c^2/[(D-t)t]$, based on mean diameter. The multiplier uses a form adapted from work on corroded pipe~\cite{kiefner},
+\begin{align}
+ M_T&=\begin{cases}
+ \sqrt{1+0.6275Z-0.003375Z^2},&Z\leq50,\\
+ 0.032Z+3.3,&Z>50,
+ \end{cases}\\
+ M_s&=(1-b/M_T)/(1-b).
+\end{align}
+Applying this correction to both crack-front locations is a modelling approximation. The outside-diameter case in Table~\ref{sens} replaces $D-t$ by $D$ in $Z$ alone. The inside-diameter case replaces $D$ by $D-2t$ in the hoop stress alone. When the intensity correction is removed, $M_s$ remains in $L_r$.
+
+Let $x_a=\ln(a/a_0)$ and write $v_a,v_c$ for the rates in Eq.~\eqref{rates}. For $Y=(N,c)$ the derivative with respect to $x_a$ is $J=(a/v_a,av_c/v_a)$. The integration step is $h=\ln(0.8t/a_0)/400$. With $J_i=J(x_i,Y_i)$, Heun's method gives
+\begin{align}
+ \widetilde Y&=Y_i+hJ_i,\\
+ Y_{i+1}&=Y_i+\tfrac{h}{2}[J_i+J(x_i+h,\widetilde Y)].
+\end{align}
+We interpolate the first zero of the smaller of the assessment-curve margin and the normalised load margin $1-L_r/L_{r,\max}$. At inspection times we interpolate log depth and half-length linearly in cycle count. Lifetimes use double precision. Inspection dimensions are stored in single precision and converted back to double precision when computing detection probabilities.
+
+\section{Numerical verification}
+\subsection{Integration and inspection checks}
+Doubling the number of log-depth steps to 800 changes the hydrogen lifetimes by at most $4.14\times10^{-5}$ in relative terms. Fifteen of 300,000 annual classifications change. The two-year fixed peak remains 0.970 per 1,000 to three decimal places. An independent adaptive solver using physical depth as the integration variable gives the same stopping categories on 256 paths per environment. Maximum relative lifetime differences are $1.48\times10^{-5}$ in hydrogen and $1.25\times10^{-5}$ in air.
+
+For the two-year interval we repeated the random baseline detection decision 500 times on the same simulated paths. The mean second-year probability per 1,000 was 0.97015 (SE 0.00242), compared with 0.97023 by conditional weighting. The standard error here reflects only detection draws on the fixed paths. Neither this test nor agreement between integrators measures the physical accuracy of the assumed laws.
+
+\subsection{Checks on the scheduling calculation}
+For 64 small problems with nondecreasing detection along each path, we enumerated all 128 subsets of seven possible return dates. We checked the count bound and every component of the deadline vector against every feasible subset. Whenever the proposed dates passed the rolling scan, their count equalled the minimum found by enumeration. A separate test checks two events tied at an inspection date.
+
+For the X65 design sample we also recomputed all eight minimax witness masses directly from dimensions at the specified dates. A second scan using right endpoints and extended-precision cumulative weights gave the same peak as the last witness to within $10^{-12}$ in probability. Its first and last contributing events coincided with the two witness endpoints.
+
+\subsection{Reading the X65 trace}\label{digitise}
+The graph on slide 24 of Ref.~\cite{doe} has a 661 by 619 pixel raster. With the origin at the upper left, pixel column $x$ and row $y$ map to $k=5\times10^{(x-132.5)/484}$ and to a rate of $10^{-5-(y-37.5)/96.8}$ metres per cycle. The latter expression converts the source axis from millimetres. We retain dark pixels in the hydrogen base-metal band and exclude the coloured weld traces, labels and air series. At each integer $k$ we centre a five-column strip on the nearest pixel and take the median row. The archive specifies all bands and intensity cutoffs. The strip at $k=13$ contains only two qualifying pixels. Marker overlap, line thickness and rounding limit precision. The comparison summarises graphical agreement without estimating specimen scatter.
+
+\begingroup\raggedright\fontsize{9}{10.25}\selectfont
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2.6pt}\setlength{\parsep}{0pt}
+\bibitem{ronevich} Ronevich JA, Somerday BP, San Marchi CW. Effects of microstructure banding on hydrogen assisted fatigue crack growth in X65 pipeline steels. Int J Fatigue 2016, 82, 497--504. \doi{10.1016/j.ijfatigue.2015.09.004}.
+\bibitem{drexler} Drexler ES, Slifka AJ, Amaro RL, Sowards JW, Connolly MJ, Martin ML, Lauria DS. Fatigue testing of pipeline welds and heat-affected zones in pressurized hydrogen gas. J Res Natl Inst Stand Technol 2019, 124, 124008. \doi{10.6028/jres.124.008}.
+\bibitem{keth} Kethamukkala K, Potts S, Liu Y. Probabilistic hydrogen-assisted fatigue crack growth under random pressure fluctuations in pipeline steels. Int J Press Vessels Pip 2024, 211, 105293. \doi{10.1016/j.ijpvp.2024.105293}.
+\bibitem{camp} Campari A, Vianello C, Ustolin F, Alvaro A, Paltrinieri N. Machine learning-aided risk-based inspection strategy for hydrogen technologies. Process Saf Environ Prot 2024, 191, 1239--1253. \doi{10.1016/j.psep.2024.09.031}.
+\bibitem{coll} Collina G, Campari A, Vatn J, Bucelli M. Monitoring optimisation of a retrofitted hydrogen pipeline using Markov state model. Chem Eng Trans 2025, 116, 265--270. \doi{10.3303/CET25116045}.
+\bibitem{yan} Yan J, Zhang B, Zhang S, Upadhyaya J, Myden K. EMAT reinspection interval considering POD and undetected cracks. \href{https://www.proceedings.com/content/078/078027webtoc.pdf}{15th International Pipeline Conference}, Calgary, 2024.
+\bibitem{maljaars} Maljaars J, Leander J, Nussbaumer A, S{\o}rensen JD, Straub D. Models and methods for probabilistic safety assessment of steel structures subject to fatigue. Struct Saf 2025, 113, 102446. \doi{10.1016/j.strusafe.2024.102446}.
+\bibitem{annual} M\'arquez-Dom\'inguez S, S{\o}rensen JD. Fatigue reliability and calibration of fatigue design factors for offshore wind turbines. Energies 2012, 5, 1816--1834. \doi{10.3390/en5061816}.
+\bibitem{deodatis} Deodatis G, Fujimoto Y, Ito S, Spencer J, Itagaki H. Non-periodic inspection by Bayesian method I. Probab Eng Mech 1992, 7, 191--204. \doi{10.1016/0266-8920(92)90023-B}.
+\bibitem{kim} Kim S, Frangopol DM. Cost-based optimum scheduling of inspection and monitoring for fatigue-sensitive structures under uncertainty. J Struct Eng 2011, 137, 1319--1331. \doi{10.1061/(ASCE)ST.1943-541X.0000365}.
+\bibitem{bismut} Bismut E, Straub D. Optimal adaptive inspection and maintenance planning for deteriorating structural systems. Reliab Eng Syst Saf 2021, 215, 107891. \doi{10.1016/j.ress.2021.107891}.
+\newpage
+\bibitem{morato} Morato PG, Papakonstantinou KG, Andriotis CP, Nielsen JS, Rigo P. Optimal inspection and maintenance planning for deteriorating structural components through dynamic Bayesian networks and Markov decision processes. Struct Saf 2022, 94, 102140. \doi{10.1016/j.strusafe.2021.102140}.
+\bibitem{comp} Nwokebirinwa KC, Peschka D. What repeated inspections reveal about missed flaws and the bounds on failure probability. Companion manuscript, 2026; code available at \url{https://github.com/kingsleynwoke/repeated-inspection-bounds}.
+\bibitem{paper6} Nwokebirinwa KC, Peschka D. Coupled chemo-elastoplastic phase-field modeling of frequency-dependent hydrogen-assisted fatigue crack growth in API 5L pipeline steels: mechanism decomposition and physics-derived Modified Paris' Law. Submitted to Engineering Fracture Mechanics, 2026; code available at \url{https://github.com/kingsleynwoke/h2-phasefield-paris}.
+\bibitem{betting} Waudby-Smith I, Ramdas A. Estimating means of bounded random variables by betting. J R Stat Soc B 2024, 86, 1--27. \doi{10.1093/jrsssb/qkad009}.
+\bibitem{berger} Berger RL, Hsu JC. Bioequivalence trials, intersection-union tests and equivalence confidence sets. Stat Sci 1996, 11, 283--302. \doi{10.1214/ss/1032280304}.
+\bibitem{nr} Newman JC Jr, Raju IS. An empirical stress-intensity factor equation for the surface crack. Eng Fract Mech 1981, 15, 185--192. \doi{10.1016/0013-7944(81)90116-8}.
+\bibitem{bs} British Standards Institution. BS 7910:2019. Guide to methods for assessing the acceptability of flaws in metallic structures. London, 2019.
+\bibitem{san} San Marchi C, Ronevich J, Bortot P, Wada Y, Felbaum J, Rana M. Technical basis for proposed master curve for fatigue crack growth of ferritic steels in high-pressure gaseous hydrogen in ASME Section VIII-3 code. ASME Pressure Vessels and Piping Conference, 2019. \href{https://www.osti.gov/servlets/purl/1639778}{PVP2019-93907}.
+\bibitem{bortot} Bortot P, Ortolani M, San Marchi C, Ronevich J. Effect of hydrogen partial pressure on fatigue crack growth rates of low alloy, quenched and tempered steels. ASME Pressure Vessels and Piping Conference, 2023. \href{https://www.osti.gov/servlets/purl/2431502}{PVP2023-106417}.
+\bibitem{rosen} ROSEN. RoCD EMAT-C performance specification, version 2.2.0 EN, section 2.1, p.~4. EMAT Final Vendor Report, attachment 02, NTSB public docket document 20992622.
+\bibitem{ut} Haindl A, Mrugala T, Hennig T. EVO Series 1.0: latest generation of UT crack and corrosion tools for offshore pipeline inspection. \href{https://www.ppsa-online.com/papers/15-Aberdeen/2015-02-NDT-paper.pdf}{PPSA seminar}, Aberdeen, 2015.
+\bibitem{doe} Ronevich J, Feng Z, Wang Y, Slifka A, Drexler E, Amaro R. \href{https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/review17/pd025_ronevich_2017_o.pdf}{Fatigue performance of high-strength pipeline steels and their welds in hydrogen gas service}. US Department of Energy Annual Merit Review, project PD025, June 2017, slide 24.
+\bibitem{phmsa} O'Brian JM. \href{https://primis.phmsa.dot.gov/rd/FileGet/11628/Ph2Task2_FINAL.pdf}{Interim report for Phase II, Task 2 of the comprehensive study to understand longitudinal ERW seam failures}. Battelle Memorial Institute for US DOT PHMSA, DTPH56-11-T-000003, August 2017, pp.~19--22, 33 and Appendix~A, Tables 1 and 3.
+\bibitem{sgn} SGN. \href{https://smarter.energynetworks.org/projects/nia2_sgn0065/}{NDT fatigue crack growth rate of hydrogen pipelines}. ENA Innovation Portal, project NIA2\_SGN0065.
+\bibitem{kiefner} Kiefner JF, Vieth PH. A modified criterion for evaluating the remaining strength of corroded pipe. Battelle, American Gas Association, final report PR-3-805, 1989.
+\end{thebibliography}
+\endgroup
+\end{document}
