@@ -1,6 +1,12 @@
 # Minimum inspection counts under rolling annual risk limits for hydrogen pipelines
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/kingsleynwoke/hydrogen-inspection-windows/blob/main/notebooks/colab_runner.ipynb)
+
 Computational companion to **Minimum inspection counts under rolling annual risk limits for hydrogen pipelines** (K.C. Nwokebirinwa & D. Peschka).
+
+## Run in Google Colab
+
+Click the **Open in Colab** badge above to launch [notebooks/colab_runner.ipynb](notebooks/colab_runner.ipynb) (automatically compiles `growth.cpp` on Linux Colab with exact NumPy fallback, runs all 20 unit tests and article checks).
 
 ## Structure
 
