@@ -162,9 +162,18 @@ def main():
     p19 = read("pareto_joint", plan="pareto_19")[0]
     assert float(p12["c40_per_1000"]) < 10.0 and int(p12["above_16"]) == 0
     assert float(p14["rolling_per_1000"]) < 0.5 and float(p19["c40_per_1000"]) < 3.5
-    freq = read("freq_bridge")
-    assert [int(r["min_returns"]) for r in freq] == [7, 7, 7, 6, 4, 0]
-    assert [int(float(r["longest_periodic_months"])) for r in freq] == [24, 24, 30, 51, 111, 480]
+    assert float(p12["rho_star_pct"]) > 10.0 and float(p14["rho_star_pct"]) > 15.0
+    freq_sat = [r for r in read("freq_bridge") if r["anchor"] == "sat"]
+    freq_1hz = [r for r in read("freq_bridge") if r["anchor"] == "1Hz"]
+    assert [int(r["min_returns"]) for r in freq_sat] == [7, 7, 7, 6, 4, 0]
+    assert [int(float(r["longest_periodic_months"])) for r in freq_sat] == [24, 24, 30, 45, 96, 480]
+    assert [int(r["min_returns"]) for r in freq_1hz] == [7, 10, 11, 12]
+    r2_aud = read("r2_pareto_audit")
+    assert len(r2_aud) == 3 and all(int(r["passed"]) == 1 for r in r2_aud)
+    r2_open = read("r2_open_population")
+    assert len(r2_open) == 12
+    r2_weld = read("r2_weld_threshold")
+    assert len(r2_weld) == 5 and float(r2_weld[1]["fad_pct"]) > 90.0
     print("Article checks passed.")
 
 

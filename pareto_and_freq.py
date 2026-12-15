@@ -1,8 +1,9 @@
-"""Joint annual-cumulative Pareto scheduling & Paper 6 Damkohler frequency bridge for Paper 3.
+"""Joint annual-cumulative Pareto scheduling & dual-anchored Paper 6 Damkohler frequency bridge.
 
 Produces:
-  - results/pareto_joint.csv       (Design + 1,048,576-path independent verification for K=7..19 & periodic)
-  - results/freq_bridge.csv        (300,000-path Paper 6 Damkohler kinetic regime sensitivity)
+  - results/pareto_joint.csv       (Design + 1,048,576-path genuinely fresh Sobol validation, seeds 125100..125115)
+  - results/freq_bridge.csv        (300,000-path Paper 6 Damkohler kinetic regime sensitivity under both
+                                    saturated-envelope and 1 Hz-anchored interpretations, using path-specific sy)
   - figures/pareto_freq.pdf        (Copied also to manuscript/figures/pareto_freq.pdf)
 """
 from concurrent.futures import ProcessPoolExecutor
@@ -25,7 +26,6 @@ MS_FIG_DIR = BASE / "manuscript/figures"
 
 # Paper 6 dimensionless Damkohler transition parameters (Nwokebirinwa & Peschka, 2026)
 D_L_X65 = 1.27e-2     # mm^2/s pure BCC iron lattice diffusivity
-SY0_X65 = 448.0       # MPa API 5L X65 SMYS
 PI_C = 2.222
 HILL_K = 0.450
 
@@ -36,8 +36,15 @@ def _grow_chunk(args):
 
 
 def _grow_freq_chunk(args):
-    """Exact X65 Heun integrator with Paper 6 Damkohler frequency transition s(Pi)."""
-    X, times, freq = args
+    """Exact X65 Heun integrator with Paper 6 Damkohler transition s(Pi), path-specific sy.
+
+    anchor='sat': G(dK) is the slow-cycling saturated upper envelope (ASME CC 2938), so
+                  G_freq = A * (G / A)^s(Pi(f)).
+    anchor='1Hz': G(dK) is anchored to the 1.0 Hz X65 test frequency (Ronevich et al.), so
+                  the saturated log-enhancement is reconstructed as log(G/A) / s(Pi(1 Hz)),
+                  giving G_freq = A * (G / A)^(s(Pi(f)) / s(Pi(1 Hz))).
+    """
+    X, times, freq, anchor = args
     wall, diameter, pi, per_year = 0.0159, 0.610, np.pi, 1460.0
     hoop, pressure = H, P
     n = len(X)
@@ -64,19 +71,32 @@ def _grow_freq_chunk(args):
         k_val = poly * np.sqrt(pi * aa / (1.0 + 1.464 * (r ** 1.65))) * ms
         return k_val, k_val * np.sqrt(r) * (1.1 + 0.35 * x2), ms
 
-    def rate(kv):
+    def rate(kv, sy_arr):
         kv = np.maximum(kv, 1e-9)
         xk = kv * np.sqrt(1000.0)
         air = np.where(xk < 196.0, 4.8e-18 * (xk ** 5.1), 5.86e-13 * (xk ** 2.88)) * 0.001
         if freq == float("inf"):
             return xc * air
-        h2_sat = np.maximum(air, np.minimum(lo * (kv ** 6.5), hi * (kv ** 3.66)))
-        if freq <= 0.0:
-            return xc * h2_sat
-        rp = np.maximum((1.0 / (3.0 * pi)) * (((kv * np.sqrt(1000.0)) / (2.0 * SY0_X65)) ** 2), 1e-6)
-        Pi = D_L_X65 / (freq * (rp ** 2))
-        s = (Pi ** HILL_K) / ((Pi ** HILL_K) + (PI_C ** HILL_K))
-        return xc * air * ((h2_sat / air) ** s)
+        h2_base = np.maximum(air, np.minimum(lo * (kv ** 6.5), hi * (kv ** 3.66)))
+        if anchor == "sat":
+            if freq <= 0.0:
+                return xc * h2_base
+            rp = np.maximum((1.0 / (3.0 * pi)) * (((kv * np.sqrt(1000.0)) / (2.0 * sy_arr)) ** 2), 1e-6)
+            Pi = D_L_X65 / (freq * (rp ** 2))
+            s = (Pi ** HILL_K) / ((Pi ** HILL_K) + (PI_C ** HILL_K))
+            return xc * air * ((h2_base / air) ** s)
+        else:
+            # Anchored at f_ref = 1.0 Hz
+            rp = np.maximum((1.0 / (3.0 * pi)) * (((kv * np.sqrt(1000.0)) / (2.0 * sy_arr)) ** 2), 1e-6)
+            Pi_ref = D_L_X65 / (1.0 * (rp ** 2))
+            s_ref = (Pi_ref ** HILL_K) / ((Pi_ref ** HILL_K) + (PI_C ** HILL_K))
+            if freq <= 0.0:
+                s = np.ones_like(s_ref)
+            else:
+                Pi = D_L_X65 / (freq * (rp ** 2))
+                s = (Pi ** HILL_K) / ((Pi ** HILL_K) + (PI_C ** HILL_K))
+            expo = s / np.maximum(s_ref, 0.25)
+            return xc * air * ((h2_base / air) ** expo)
 
     def margin(deep, bulge):
         lr = hoop * bulge / sy
@@ -115,12 +135,12 @@ def _grow_freq_chunk(args):
     l_act[:, 0] = c
 
     for _ in range(steps):
-        u = a / rate(ds * f_d)
-        w = u * rate(ds * f_s)
+        u = a / rate(ds * f_d, sy)
+        w = u * rate(ds * f_s, sy)
         b = a * mult
         pd, ps, pb = shape(b, c + h * w)
-        U = b / rate(ds * pd)
-        W = U * rate(ds * ps)
+        U = b / rate(ds * pd, sy)
+        W = U * rate(ds * ps, sy)
         end = t_cur + 0.5 * h * (u + U) / per_year
         C_new = c + 0.5 * h * (w + W)
         f_d, f_s, f_b = shape(b, C_new)
@@ -175,12 +195,10 @@ def ensure_main_design(workers=6):
     return np.load(path)
 
 
-def optimize_pareto_on_design(T, P_mat, n_total, k_targets, cap_design=0.95e-3):
+def optimize_pareto_on_design(T, P_mat, n_total, k_targets, cap_design=0.90e-3):
     """Coordinate-descent minimization of 40-year cumulative risk subject to rolling peak <= cap_design."""
     prep = prepare(T)
     order, starts, l_idx, r_idx = prep
-    # Work in sorted order so rolling scan is a single cumsum!
-    T_s = T[order]
     log1mp = np.log(np.maximum(1.0 - P_mat[order], 1e-300))
 
     def eval_slots(slots):
@@ -193,6 +211,8 @@ def optimize_pareto_on_design(T, P_mat, n_total, k_targets, cap_design=0.95e-3):
 
     # Start from the certified revised 7-return schedule
     rev7_dates = [0.0, 1.75, 5.25, 9.25, 14.0, 19.5, 25.75, 32.5]
+    # For K >= 8, start from the cap80 (8-return) schedule to guarantee initial feasibility <= 0.90e-3
+    cap80_dates = [0.0, 1.75, 4.75, 8.5, 12.75, 17.75, 22.75, 27.75, 32.75]
     cur_slots = [int(round(d * 4)) for d in rev7_dates]
     schedules = {}
 
@@ -201,6 +221,7 @@ def optimize_pareto_on_design(T, P_mat, n_total, k_targets, cap_design=0.95e-3):
             pk, tot, _ = eval_slots(cur_slots)
             schedules[7] = (list(cur_slots), pk, tot)
             print(f"   Design K= 7 (revised): roll={pk*1000:.3f}, C40={tot*1000:.3f}", flush=True)
+            cur_slots = [int(round(d * 4)) for d in cap80_dates]
             continue
 
         # Greedily insert visits until len(cur_slots) - 1 == K
@@ -220,7 +241,7 @@ def optimize_pareto_on_design(T, P_mat, n_total, k_targets, cap_design=0.95e-3):
             cur_slots = sorted(cur_slots + [best_s])
 
         # Coordinate descent minimizing C40 subject to rolling peak <= cap_design
-        for sweep in range(8):
+        for _ in range(10):
             improved = False
             pk_cur, tot_cur, logw_cur = eval_slots(cur_slots)
             for idx in range(1, len(cur_slots)):
@@ -231,7 +252,6 @@ def optimize_pareto_on_design(T, P_mat, n_total, k_targets, cap_design=0.95e-3):
                 best_s = old_s
                 best_tot = tot_cur
                 best_pk = pk_cur
-                # Search neighborhood + full interval for global coordinate optimum
                 for cand in range(lo_s, hi_s + 1):
                     if cand == old_s:
                         continue
@@ -262,14 +282,14 @@ def optimize_pareto_on_design(T, P_mat, n_total, k_targets, cap_design=0.95e-3):
 def _sobol_eval_worker(args):
     rep, plan_slots = args
     N = 2 ** 16
-    Z = ndtri(qmc.Sobol(6, scramble=True, seed=77100 + rep).random_base2(16))
+    # Genuinely fresh Sobol seeds (125100..125115), distinct from schedule.py (77100..77115)
+    Z = ndtri(qmc.Sobol(6, scramble=True, seed=125100 + rep).random_base2(16))
     t, _, a, c = grow(inputs(Z), times=GRID)
     use = t < 40.0
     T = t[use]
     P_mat = pod(a[use].astype(float), c[use].astype(float))
     prep = prepare(T)
     order, starts, l_idx, r_idx = prep
-    T_s = T[order]
     P_s = P_mat[order]
     rep_res = {}
     for label, slots in plan_slots.items():
@@ -282,15 +302,16 @@ def _sobol_eval_worker(args):
 
 
 def validate_pareto_independent(plan_slots, workers=4):
-    """Evaluate all frozen schedules on 16 independent scrambled Sobol replicates (1,048,576 paths)."""
-    print("Validating frozen Pareto schedules on 1,048,576 independent Sobol paths...", flush=True)
+    """Evaluate all frozen schedules on 16 genuinely fresh scrambled Sobol replicates (1,048,576 paths)."""
+    print("Validating frozen Pareto schedules on 1,048,576 fresh Sobol paths (seeds 125100..125115)...", flush=True)
     N_REP = 2 ** 16
     n_total = 16 * N_REP
-    # Process in two batches of 8 replicates to keep RAM tight while computing exact pooled rolling peak
     per_rep = {label: [] for label in plan_slots}
-    # Store event times and per-plan weights directly for exact pooled rolling peak!
     all_T = []
     all_W = {label: [] for label in plan_slots}
+    all_W_dep = {label: [] for label in plan_slots}
+    all_W_l30 = {label: [] for label in plan_slots}
+    all_W_l90 = {label: [] for label in plan_slots}
 
     for batch_start in (0, 8):
         reps = list(range(batch_start, batch_start + 8))
@@ -300,7 +321,12 @@ def validate_pareto_independent(plan_slots, workers=4):
             all_T.append(T_b)
             for label, slots in plan_slots.items():
                 per_rep[label].append(rdict[label])
-                all_W[label].append(np.prod(1.0 - P_b[:, slots], axis=1).astype(np.float32))
+                prob = P_b[:, slots]
+                dates = GRID[slots]
+                all_W[label].append(np.prod(1.0 - prob, axis=1).astype(np.float32))
+                all_W_dep[label].append((1.0 - prob.max(axis=1)).astype(np.float32))
+                all_W_l30[label].append(np.prod(1.0 - prob * (T_b[:, None] > dates[None, :] + 30.0 / 365.0), axis=1).astype(np.float32))
+                all_W_l90[label].append(np.prod(1.0 - prob * (T_b[:, None] > dates[None, :] + 90.0 / 365.0), axis=1).astype(np.float32))
         print(f"   Completed replicates {batch_start}..{batch_start+7}", flush=True)
 
     T_pool = np.concatenate(all_T)
@@ -309,9 +335,25 @@ def validate_pareto_independent(plan_slots, workers=4):
     rows = []
     for label, slots in plan_slots.items():
         w_pool = np.concatenate(all_W[label]).astype(np.float64)
-        cs = np.r_[0.0, np.cumsum(w_pool[order])]
-        roll_pool = float((cs[r_idx] - cs[l_idx]).max() / n_total)
+        w_dep = np.concatenate(all_W_dep[label]).astype(np.float64)
+        w_l30 = np.concatenate(all_W_l30[label]).astype(np.float64)
+        w_l90 = np.concatenate(all_W_l90[label]).astype(np.float64)
+
+        cs_a = np.r_[0.0, np.cumsum(w_pool[order])]
+        prof_a = (cs_a[r_idx] - cs_a[l_idx]) / n_total
+        roll_pool = float(prof_a.max())
         tot_pool = float(w_pool.sum() / n_total)
+
+        cs_s = np.r_[0.0, np.cumsum(w_dep[order])]
+        prof_s = (cs_s[r_idx] - cs_s[l_idx]) / n_total
+        ratio = np.divide(0.001 - prof_a, prof_s - prof_a, out=np.full_like(prof_a, np.inf), where=(prof_s - prof_a) > 1e-12)
+        rho_star = float(np.clip(ratio.min(), 0.0, 1.0))
+
+        cs_30 = np.r_[0.0, np.cumsum(w_l30[order])]
+        roll_30 = float((cs_30[r_idx] - cs_30[l_idx]).max() / n_total)
+        cs_90 = np.r_[0.0, np.cumsum(w_l90[order])]
+        roll_90 = float((cs_90[r_idx] - cs_90[l_idx]).max() / n_total)
+
         rep_rolls = np.array([x[0] for x in per_rep[label]])
         rep_tots = np.array([x[1] for x in per_rep[label]])
         above = int(np.sum(rep_rolls > 0.001))
@@ -324,37 +366,44 @@ def validate_pareto_independent(plan_slots, workers=4):
             above_16=above,
             c40_per_1000=tot_pool * 1000.0,
             c40_se_per_1000=tot_se * 1000.0,
+            rho_star_pct=rho_star * 100.0,
+            late30_per_1000=roll_30 * 1000.0,
+            late90_per_1000=roll_90 * 1000.0,
             dates=" ".join(f"{GRID[s]:g}" for s in slots),
         ))
         print(
             f"   Test {label:12s} (K={len(slots)-1:2d}): roll={roll_pool*1000:.3f} (above {above:2d}/16), "
-            f"C40={tot_pool*1000:.3f} ± {tot_se*1000:.3f}",
+            f"C40={tot_pool*1000:.3f}±{tot_se*1000:.3f}, rho*={rho_star*100:.2f}%, l30={roll_30*1000:.3f}, l90={roll_90*1000:.3f}",
             flush=True,
         )
     return rows
 
 
 def run_freq_bridge(workers=6):
-    """Evaluate Paper 6 Damkohler kinetic regimes on the 300,000-path design sample."""
-    print("Running Paper 6 Damkohler frequency bridge on 300,000 paths...", flush=True)
+    """Evaluate Paper 6 Damkohler kinetic regimes under BOTH saturated-envelope and 1 Hz-anchored interpretations."""
+    print("Running dual-anchored Paper 6 Damkohler frequency bridge on 300,000 paths (path-specific sy)...", flush=True)
     u = np.random.default_rng(61).normal(size=(300_000, 6))
     X = inputs(u)
     n_total = len(X)
     regimes = [
-        ("Saturated master curve", 0.0),
-        ("Daily / 6-hourly (4.63e-5 Hz)", 4.0 / 86400.0),
-        ("Intraday line-pack (0.01 Hz)", 0.01),
-        ("Fast operational (0.1 Hz)", 0.10),
-        ("Compressor pulsation (1.0 Hz)", 1.00),
-        ("In-air limit", float("inf")),
+        ("Saturated master curve", 0.0, "sat"),
+        ("Diurnal ramp (4.63e-5 Hz)", 4.0 / 86400.0, "sat"),
+        ("Intraday ramp (0.01 Hz)", 0.01, "sat"),
+        ("Fast ramp (0.1 Hz)", 0.10, "sat"),
+        ("Rapid transient (1.0 Hz)", 1.00, "sat"),
+        ("In-air limit", float("inf"), "sat"),
+        ("1 Hz-anchored: rapid (1.0 Hz)", 1.00, "1Hz"),
+        ("1 Hz-anchored: fast (0.1 Hz)", 0.10, "1Hz"),
+        ("1 Hz-anchored: intraday (0.01 Hz)", 0.01, "1Hz"),
+        ("1 Hz-anchored: diurnal (4.63e-5 Hz)", 4.0 / 86400.0, "1Hz"),
     ]
     rev7_slots = [int(round(d * 4)) for d in [0.0, 1.75, 5.25, 9.25, 14.0, 19.5, 25.75, 32.5]]
     p2_slots = list(range(0, 160, 8))
     rows = []
-    for label, freq in regimes:
+    for label, freq, anchor in regimes:
         chunks = np.array_split(X, workers * 2)
         with ProcessPoolExecutor(max_workers=workers) as pool:
-            parts = list(pool.map(_grow_freq_chunk, [(ch, GRID, freq) for ch in chunks]))
+            parts = list(pool.map(_grow_freq_chunk, [(ch, GRID, freq, anchor) for ch in chunks]))
         t = np.concatenate([p[0] for p in parts])
         a = np.concatenate([p[1] for p in parts])
         c = np.concatenate([p[2] for p in parts])
@@ -365,31 +414,35 @@ def run_freq_bridge(workers=6):
         P_s = pod(a[use][order].astype(float), c[use][order].astype(float))
         prep = prepare(T_s)
 
-        # Minimum returns K_min via Proposition 1
-        slots, witnesses, w_min = construct(T_s, P_s, n_total, 0.001)
-        k_min = len(witnesses)
-        roll_min, _ = moving(prep, w_min, n_total)
-        feasible_min = int(roll_min <= 0.001)
+        # Minimum returns K_min via Proposition 1 (catch infeasible if target unachievable on quarterly grid)
+        try:
+            slots, witnesses, w_min = construct(T_s, P_s, n_total, 0.001)
+            k_min = len(witnesses)
+            roll_min, _ = moving(prep, w_min, n_total)
+            feasible_min = int(roll_min <= 0.001)
+            c40_min = float(w_min.sum() / n_total * 1000.0)
+        except ValueError:
+            k_min = -1
+            feasible_min = 0
+            c40_min = float("nan")
 
-        # Longest feasible periodic rolling interval on quarterly grid (0.25 to 40 y)
         longest_mo = 0.0
         for step in range(1, 161):
             w_p = np.prod(1.0 - P_s[:, ::step], axis=1)
             r_p, _ = moving(prep, w_p, n_total)
             if r_p <= 0.001:
                 longest_mo = step * 3.0
-        # Also check baseline-only
         w_base = 1.0 - P_s[:, 0]
         r_base, _ = moving(prep, w_base, n_total)
         if r_base <= 0.001:
             longest_mo = 480.0
 
-        # Evaluate reference 2-year periodic and revised-7 schedules
         r_p2, _ = moving(prep, np.prod(1.0 - P_s[:, p2_slots], axis=1), n_total)
         r_r7, _ = moving(prep, np.prod(1.0 - P_s[:, rev7_slots], axis=1), n_total)
         pf40_no = float(np.mean(t < 40.0))
 
         row = dict(
+            anchor=anchor,
             regime=label,
             freq_Hz=freq,
             uninspected_40y=pf40_no,
@@ -398,11 +451,11 @@ def run_freq_bridge(workers=6):
             min_feasible=feasible_min,
             two_year_roll_per_1000=r_p2 * 1000.0,
             rev7_roll_per_1000=r_r7 * 1000.0,
-            c40_min_per_1000=float(w_min.sum() / n_total * 1000.0),
+            c40_min_per_1000=c40_min,
         )
         rows.append(row)
         print(
-            f"   {label:30s} | Pf40={pf40_no:.3f} | d_max={longest_mo:5.0f} mo | K_min={k_min:2d} (feas={feasible_min}) | "
+            f"   [{anchor:3s}] {label:36s} | Pf40={pf40_no:.3f} | d_max={longest_mo:5.0f} mo | K_min={k_min:2d} (feas={feasible_min}) | "
             f"2y={r_p2*1000:.3f} | rev7={r_r7*1000:.3f}",
             flush=True,
         )
@@ -421,7 +474,7 @@ def make_figure(pareto_rows, freq_rows):
         "ytick.color": "#344555",
     })
     blue, red, teal, ink = "#156481", "#b04b1c", "#2d8a68", "#1a2636"
-    fig, axs = plt.subplots(1, 2, figsize=(6.76, 2.85))
+    fig, axs = plt.subplots(1, 2, figsize=(6.76, 2.95))
 
     # Panel (a): Joint annual-cumulative Pareto frontier on 1,048,576 fresh Sobol paths
     ax = axs[0]
@@ -433,10 +486,10 @@ def make_figure(pareto_rows, freq_rows):
     p2 = [r for r in per if int(r["returns"]) == 19][0]
     ax.plot(19, float(p2["c40_per_1000"]), "s", color=red, ms=5.5, label="Periodic (2 y)")
     ax.axhline(10.0, color="#677884", ls="--", lw=0.9)
-    ax.text(13.8, 10.7, "40-y cap (10)", color="#556570", fontsize=7.5)
-    ax.annotate("Revised 7", (7, c40s[0]), (8.4, c40s[0] - 0.5),
+    ax.text(13.6, 10.7, "40-y cap (10)", color="#556570", fontsize=7.5)
+    ax.annotate("Revised 7", (7, c40s[0]), (8.5, c40s[0] - 0.6),
                 arrowprops={"arrowstyle": "-", "color": ink, "lw": 0.7}, fontsize=7.5)
-    ax.annotate("Two-year (19)", (19, float(p2["c40_per_1000"]) + 0.45), (14.4, 7.8),
+    ax.annotate("Two-year (19)", (19, float(p2["c40_per_1000"]) + 0.45), (14.2, 7.9),
                 arrowprops={"arrowstyle": "-", "color": red, "lw": 0.7}, fontsize=7.5, color=red)
     ax.set_xlabel("Number of return visits over 40 years")
     ax.set_ylabel("40-year probability per 1,000 flaws")
@@ -446,25 +499,41 @@ def make_figure(pareto_rows, freq_rows):
     ax.set_xticks([7, 9, 11, 13, 15, 17, 19])
     ax.legend(frameon=False, loc="upper right", fontsize=7.5)
 
-    # Panel (b): Frequency-regime impact via Paper 6 Damkohler transition
+    # Panel (b): Dual-anchored Damkohler ramp-frequency impact
     ax = axs[1]
-    labels = ["Master\n(sat.)", "Daily\n4.6e-5", "Intraday\n0.01 Hz", "Fast\n0.1 Hz", "Comp.\n1.0 Hz", "Air\nlimit"]
-    kmins = [int(r["min_returns"]) for r in freq_rows]
-    x = np.arange(len(labels))
-    ax.bar(x, kmins, width=0.58, color=[ink, blue, blue, teal, teal, "#9aa9b3"], edgecolor="none")
-    for xi, val in zip(x, kmins):
-        ax.text(xi, val + 0.22, str(val), ha="center", va="bottom", fontsize=8.0, fontweight="bold", color=ink)
-    ax.set_xticks(x, labels, fontsize=7.3)
+    sat_rows = [r for r in freq_rows if r.get("anchor", "sat") == "sat"]
+    anc_rows = [r for r in freq_rows if r.get("anchor", "") == "1Hz"]
+    # Plot grouped bars for the 4 shared ramp frequencies + saturated/air endpoints
+    freq_labels = ["Diurnal\n4.6e-5", "Intraday\n0.01 Hz", "Fast\n0.1 Hz", "Rapid\n1.0 Hz"]
+    sat_map = {float(r["freq_Hz"]): (int(r["min_returns"]), int(r["min_feasible"])) for r in sat_rows}
+    anc_map = {float(r["freq_Hz"]): (int(r["min_returns"]), int(r["min_feasible"])) for r in anc_rows}
+    f_vals = [4.0 / 86400.0, 0.01, 0.10, 1.00]
+    k_sat = [sat_map[f][0] for f in f_vals]
+    k_anc = [anc_map[f][0] for f in f_vals]
+    f_anc = [anc_map[f][1] for f in f_vals]
+    x = np.arange(len(freq_labels))
+    w = 0.36
+    ax.bar(x - w / 2, k_sat, width=w, color=blue, label="Saturated envelope")
+    ax.bar(x + w / 2, [max(k, 0) for k in k_anc], width=w, color=red, alpha=0.88, label="1 Hz-anchored")
+    for xi, val in zip(x - w / 2, k_sat):
+        ax.text(xi, val + 0.25, str(val), ha="center", va="bottom", fontsize=7.6, fontweight="bold", color=blue)
+    for xi, val, feas in zip(x + w / 2, k_anc, f_anc):
+        lbl = f"$\\geq${val}" if feas == 0 else str(val)
+        ax.text(xi, max(val, 0) + 0.25, lbl, ha="center", va="bottom", fontsize=7.6, fontweight="bold", color=red)
+    ax.set_xticks(x, freq_labels, fontsize=7.5)
     ax.set_ylabel("Minimum return visits")
-    ax.set_title("(b)  Effect of cycling frequency", loc="left", fontsize=9.2, fontweight="bold")
-    ax.set_ylim(0, max(kmins) + 1.6)
+    ax.set_title("(b)  Ramp-frequency anchoring", loc="left", fontsize=9.2, fontweight="bold")
+    ymax = max(k_sat + [max(k, 0) for k in k_anc])
+    ax.set_ylim(0, ymax + 3.2)
+    ax.legend(frameon=False, loc="upper right", fontsize=7.2)
 
     fig.subplots_adjust(left=0.09, right=0.985, bottom=0.20, top=0.88, wspace=0.33)
     FIG_DIR.mkdir(exist_ok=True)
     MS_FIG_DIR.mkdir(exist_ok=True)
     fig.savefig(FIG_DIR / "pareto_freq.pdf", metadata={"CreationDate": None})
+    fig.savefig(FIG_DIR / "pareto_freq.png", dpi=600)
     shutil.copy2(FIG_DIR / "pareto_freq.pdf", MS_FIG_DIR / "pareto_freq.pdf")
-    print("Saved figures/pareto_freq.pdf and manuscript/figures/pareto_freq.pdf", flush=True)
+    print("Saved figures/pareto_freq.pdf (+600 DPI PNG) and manuscript/figures/pareto_freq.pdf", flush=True)
 
 
 def main():
@@ -475,9 +544,9 @@ def main():
     T = t[use]
     P_mat = pod(data["a"][use].astype(float), data["c"][use].astype(float))
 
-    print("1. Optimizing Pareto frontier on 300,000 design paths...", flush=True)
+    print("1. Optimizing Pareto frontier on 300,000 design paths (cap_design=0.90/1000)...", flush=True)
     k_targets = [7, 8, 9, 10, 11, 12, 14, 16, 19]
-    design_plans = optimize_pareto_on_design(T, P_mat, len(t), k_targets, cap_design=0.95e-3)
+    design_plans = optimize_pareto_on_design(T, P_mat, len(t), k_targets, cap_design=0.90e-3)
 
     plan_slots = {f"pareto_{K}": slots for K, (slots, _, _) in design_plans.items()}
     plan_slots["period_2y"] = list(range(0, 160, 8))
@@ -490,7 +559,7 @@ def main():
     save("freq_bridge", freq_rows)
 
     make_figure(pareto_rows, freq_rows)
-    print(f"All Paper 3 upgrades completed in {time.time() - t0:.1f}s", flush=True)
+    print(f"All pareto_and_freq updates completed in {time.time() - t0:.1f}s", flush=True)
 
 
 if __name__ == "__main__":
