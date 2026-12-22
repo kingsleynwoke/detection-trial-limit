@@ -1,0 +1,182 @@
+{
+ "sequences": [
+  {
+   "sequence": 1,
+   "method": "P",
+   "n": 311,
+   "once": 0.36334405144694537,
+   "expected": 14.918135668572495,
+   "all3": 53,
+   "independent": 20.84710897590056,
+   "justified": 4.775307425485495
+  },
+  {
+   "sequence": 1,
+   "method": "U",
+   "n": 311,
+   "once": 0.172561629153269,
+   "expected": 1.5980600176069613,
+   "all3": 35,
+   "independent": 194.61096365186057,
+   "justified": 6.829116148348679
+  },
+  {
+   "sequence": 1,
+   "method": "E",
+   "n": 311,
+   "once": 0.3161843515541265,
+   "expected": 9.830633509824173,
+   "all3": 52,
+   "independent": 31.635804517501782,
+   "justified": 4.855399860974395
+  },
+  {
+   "sequence": 1,
+   "method": "X",
+   "n": 311,
+   "once": 0.8992497320471597,
+   "expected": 226.1524725374665,
+   "all3": 262,
+   "independent": 1.3751784206050492,
+   "justified": 1.1422208148561483
+  },
+  {
+   "sequence": 2,
+   "method": "P",
+   "n": 311,
+   "once": 0.13290460878885313,
+   "expected": 0.7300969148758144,
+   "all3": 21,
+   "independent": 425.97084532660904,
+   "justified": 10.440284363916525
+  },
+  {
+   "sequence": 2,
+   "method": "U",
+   "n": 311,
+   "once": 0.14147909967845662,
+   "expected": 0.8807187684163734,
+   "all3": 14,
+   "independent": 353.12066820060085,
+   "justified": 14.392528032650382
+  },
+  {
+   "sequence": 2,
+   "method": "E",
+   "n": 311,
+   "once": 0.20471596998928188,
+   "expected": 2.6681826728042126,
+   "all3": 30,
+   "independent": 116.55873609026345,
+   "justified": 7.778338092459522
+  },
+  {
+   "sequence": 2,
+   "method": "X",
+   "n": 311,
+   "once": 0.4801714898177921,
+   "expected": 34.43098917198648,
+   "all3": 102,
+   "independent": 9.032560709961647,
+   "justified": 2.6704346009047284
+  },
+  {
+   "sequence": 3,
+   "method": "P",
+   "n": 306,
+   "once": 0.10457516339869277,
+   "expected": 0.3499508735956252,
+   "all3": 17,
+   "independent": 874.4084472656259,
+   "justified": 12.170007152264454
+  },
+  {
+   "sequence": 3,
+   "method": "U",
+   "n": 306,
+   "once": 0.10021786492374729,
+   "expected": 0.3080043604628167,
+   "all3": 10,
+   "independent": 993.4924282896354,
+   "justified": 18.24765217051358
+  },
+  {
+   "sequence": 3,
+   "method": "E",
+   "n": 306,
+   "once": 0.13398692810457513,
+   "expected": 0.7360523730189239,
+   "all3": 20,
+   "independent": 415.7312865454654,
+   "justified": 10.688351176732127
+  },
+  {
+   "sequence": 3,
+   "method": "X",
+   "n": 306,
+   "once": 0.4084967320261438,
+   "expected": 20.85869750950489,
+   "all3": 84,
+   "independent": 14.670139392000001,
+   "justified": 3.1286026913432523
+  }
+ ],
+ "fourth": [
+  {
+   "method": "P",
+   "n": 266,
+   "once": 0.1177944862155389,
+   "second_lab_missed": 23,
+   "all3": 16,
+   "all4": 11,
+   "realised": 24.181818181818183,
+   "independent": 7075.854823991827,
+   "justified": 11.120118906394149
+  },
+  {
+   "method": "U",
+   "n": 266,
+   "once": 0.1328320802005013,
+   "second_lab_missed": 7,
+   "all3": 9,
+   "all4": 3,
+   "realised": 88.66666666666667,
+   "independent": 16213.421562766565,
+   "justified": 17.153085328200206
+  },
+  {
+   "method": "E",
+   "n": 266,
+   "once": 0.17543859649122806,
+   "second_lab_missed": 24,
+   "all3": 21,
+   "all4": 14,
+   "realised": 19.0,
+   "independent": 2052.5557500000004,
+   "justified": 8.952785698282554
+  }
+ ],
+ "split": {
+  "P": {
+   "above_trial_limit": 0.04025,
+   "above_independent_three": 0.9965,
+   "above_independent_four": 0.9965,
+   "median_share_other_half": 0.04195804195804196,
+   "median_limit": 0.10591222003859109
+  },
+  "U": {
+   "above_trial_limit": 0.00375,
+   "above_independent_three": 0.88875,
+   "above_independent_four": 0.8895,
+   "median_share_other_half": 0.013333333333333334,
+   "median_limit": 0.07229508753871741
+  },
+  "E": {
+   "above_trial_limit": 0.0335,
+   "above_independent_three": 0.997,
+   "above_independent_four": 0.99975,
+   "median_share_other_half": 0.05185185185185185,
+   "median_limit": 0.1297668749122271
+  }
+ }
+}

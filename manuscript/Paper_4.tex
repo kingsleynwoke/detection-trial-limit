@@ -33,7 +33,7 @@ $^{\mathrm{b}}$ Technische Universit\"at Berlin, Berlin, Germany\\ $^{*}$ Corres
 \begin{minipage}[t]{.247\textwidth}{\small\textls[125]{ARTICLE INFO}}\par\vspace{5pt}\hrule\vspace{6pt}
 \small\textit{Keywords}\\In-service inspection\\Probability of detection\\Inspection qualification\\Structural reliability\\Fatigue cracks\end{minipage}\hfill
 \begin{minipage}[t]{.713\textwidth}{\small\textls[125]{ABSTRACT}}\par\vspace{5pt}\hrule\vspace{6pt}\fontsize{9.5}{11.15}\selectfont
-Risk assessments often compensate for imperfect crack detection by inspecting more often. This works only if a crack missed once can be found later. We show that the evidence for such a claim is limited by the number of different cracks in the detection trial. If a share of cracks is missed at every visit, no schedule reduces the risk below that share of the uninspected risk. A trial in which all $n$ cracks are found therefore justifies, at 95\% confidence, a risk reduction of at most about $n/3$, whatever the inspection interval and however often each crack was examined. A trial with 29 cracks supports a factor of at most 10.2, one with 10 cracks a factor of 3.9, and a factor of 100 requires 299 cracks. The limit applies to every statistical method that uses the trial alone. With 29 cracks and a 100-fold target, even a perfect tool can be certified with probability at most 0.07. We also give a test that needs no independence between visits and credits only as many visits as the trial had looks. We apply the limit to measured data. In published NASA records for 238 weld cracks, independence promises a reduction in missed cracks by factors of 266 to 1,965 after three inspections, while the same records justify 12 to 20. In all ten inspection procedures studied, more cracks were missed by all three operators than independence predicts. The limit gives operators and regulators a simple check on the inspection credit in a risk assessment.
+Risk assessments often compensate for imperfect crack detection by inspecting more often. This works only if a crack missed once can be found later. We show that the evidence for such a claim is limited by the number of different cracks in the detection trial. If a share of cracks is missed at every visit, no schedule reduces the risk below that share of the uninspected risk. A trial in which all $n$ cracks are found therefore justifies, at 95\% confidence, a risk reduction of at most about $n/3$, whatever the inspection interval and however often each crack was examined. A trial with 29 cracks supports a factor of at most 10.2, one with 10 cracks a factor of 3.9, and a factor of 100 requires 299 cracks. The limit applies to every statistical method that uses the trial alone. We also give a test that needs no independence between visits and credits only as many visits as the trial had looks. We apply the limit to measured data. In published NASA records for 238 weld cracks, independence promises a reduction in missed cracks by factors of 266 to 1,965 after three inspections, while the same records justify 12 to 20. In a second experiment, a fourth inspection by another laboratory reduced the share of missed cracks by factors of only 1.5 to 3.0, where independence promises 11 to 38. The limit gives operators and regulators a simple check on the inspection credit in a risk assessment.
 \end{minipage}\par\vspace{7pt}\hrule height .45pt\endgroup\vspace{10pt}}]
 \thispagestyle{start}
 
@@ -48,7 +48,7 @@ Guidance on detection trials contains a related warning. The handbook MIL-HDBK-1
 
 The ceiling and the special role of different cracks are thus known separately. This paper connects them. We ask how much risk reduction the trial can justify if nothing is assumed about the dependence between visits. The answer depends on the number of \emph{different} cracks in the trial and is the same for every inspection schedule. A similar limit is known for software. Littlewood and Strigini~\cite{Littlewood1993} argued that failure-free testing cannot establish extremely low failure rates, because the evidence is too small whatever the statistical method.
 
-Our contributions are (i) a proof that the ceiling holds for every inspection schedule and time period, (ii) the largest risk reduction that a trial can justify, with a proof that no statistical method based on the trial alone can do better, (iii) a test that certifies a schedule without assuming independent visits, and (iv) an application to a published qualification example, a ten-flaw performance test and measured inspection records of 377 fatigue cracks.
+Our contributions are (i) a proof that the ceiling holds for every inspection schedule and time period, (ii) the largest risk reduction that a trial can justify, with a proof that no statistical method based on the trial alone can do better, (iii) a test that certifies a schedule without assuming independent visits, and (iv) an application to a published qualification example, a ten-flaw performance test and measured inspection records of 688 fatigue cracks from two experiments, including a later inspection by a second laboratory.
 
 \section{Setting}\label{sec:setting}
 Consider a randomly chosen crack. Without inspection it would cause failure at time $T$, where $T=\infty$ means no failure within the period studied. For a period $W$, such as one year or the design life, the uninspected risk is $\rho(W)=\Prob(T\in W)$. A schedule $S$ is a finite set of visits. A crack that is detected before $T$ is repaired and causes no failure. The risk under the schedule is
@@ -184,6 +184,25 @@ Short cracks are harder to find. Figure~\ref{fig:length} therefore repeats the c
 
 The records describe repeated use of a procedure on the same cracks by different operators, not visits years apart. Several cracks share a panel. If their results are correlated, the evidence is weaker than the binomial limit suggests.
 
+\subsection{A second experiment and a later inspection}\label{sec:second}
+An earlier experiment tests the limit on other cracks. Rummel et al.~\cite{Rummel1974} report the result of every operator for fatigue cracks in 118 aluminium panels. Three operators applied penetrant, ultrasonic, eddy-current and X-ray inspection in three sequences: as machined, after etching and after proof loading. We use the 311 cracks whose size is reported, and 306 in the third sequence. In all twelve combinations of method and sequence, more cracks were missed by all three operators than independence predicts. Without X-ray, which missed 41 to 90\% of the cracks at one look, independence gives reductions by factors of 21 to 993. The trial justifies 4.8 to 18.2.
+
+After the second sequence the panels went to another laboratory, which inspected them once more~\cite{Anderson1973}. This shows what a further inspection achieves. The companion paper~\cite{Companion} describes how the cracks of the two reports were linked by position and length. It leaves out eleven panels with uncertain links and X-ray, which was much less sensitive in the second laboratory. Table~\ref{tab:fourth} gives the result for the remaining 266 cracks. If the second laboratory missed cracks independently of the first, its inspection would have reduced the share of missed cracks by factors of 11 to 38. The measured factors are 1.5 for penetrant, 3.0 for ultrasonic and 1.5 for eddy current. After all four inspections the measured reductions are 19 to 89, where independence gives more than 2,000 in every case. They are above the 9.0 to 17.2 justified by the three operators, as they should be if the limit is safe.
+
+\begin{table}[!tb]\small\setlength{\tabcolsep}{2pt}
+\caption{A fourth inspection of 266 cracks by another laboratory. The first three inspections are the second sequence of Rummel et al.~\cite{Rummel1974}, and the fourth is from Anderson et al.~\cite{Anderson1973}. The gain is the factor by which the fourth inspection reduced the share of missed cracks.}\label{tab:fourth}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+ & \multicolumn{2}{c}{Missed by} & \multicolumn{2}{c}{Gain} & \multicolumn{2}{c}{Reduction, all four}\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Method & three & all four & Indep. & Obs. & Indep. & Obs.\\\midrule
+Penetrant & 16 & 11 & 11.6 & 1.5 & 7,076 & 24\\
+Ultrasonic & 9 & 3 & 38.0 & 3.0 & 16,213 & 89\\
+Eddy current & 21 & 14 & 11.1 & 1.5 & 2,053 & 19\\
+\bottomrule\end{tabular*}\end{table}
+
+We also separated the trial from the later inspections. In 4,000 random divisions of the panels, one half served as the trial of three operators and the other half gave the share of cracks missed in all four inspections. This share exceeded the 95\% limit $q_U$ from the trial half in 4.0\% of the divisions for penetrant, 0.4\% for ultrasonic and 3.4\% for eddy current. It exceeded the independent prediction for only three inspections in 89\% or more. The divisions share the same cracks, so these percentages describe the data and are not a formal test.
+
+Part of the dependence comes from crack length, because short cracks are harder to find for everyone. This does not change the conclusion. An assessment that multiplies average miss probabilities overstates the reduction, whether the hard cracks are hard because they are short or for another reason. Both experiments come from the same laboratory and use aluminium panels.
+
 \section{Discussion}
 The results separate two properties that a single detection probability combines. One is the chance of finding a detectable crack on a visit, which more frequent inspection can improve. The other is the share of cracks that the system never finds, which it cannot. A trial measures the first through the number of looks and the second through the number of different cracks.
 
@@ -200,6 +219,7 @@ Several limits apply. The trial cracks must represent service cracks, which is d
 \item A trial with 10 cracks justifies a factor of at most 3.9 and one with 29 cracks a factor of 10.2. A factor of 100 needs 299 cracks.
 \item Repeated looks have a separate role. A schedule can be certified without assuming independent visits, with credit for as many visits as there were looks.
 \item In measured records of 238 weld cracks, independence gives reductions 21 to 97 times larger than the trial justifies after three inspections. In all ten procedures, more cracks were missed by every operator than independence predicts.
+\item In a second experiment, another laboratory inspected the cracks after three operators. This reduced the share of missed cracks by factors of 1.5 to 3.0, where independence predicts 11 to 38. A further inspection, even by another laboratory, should not be credited as independent.
 \end{enumerate}
 
 \section*{CRediT authorship contribution statement}
@@ -213,7 +233,7 @@ The authors declare that they have no known competing financial interests or per
 This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 
 \section*{Data and code}
-The crack records are published in Ref.~\cite{Rummel1975}. Our transcription of them and the programs that produce all numbers and figures are available at \url{https://github.com/kingsleynwoke/detection-trial-limit}.
+The crack records are published in Refs.~\cite{Rummel1975,Rummel1974,Anderson1973}. Our transcription of them and the programs that produce all numbers and figures are available at \url{https://github.com/kingsleynwoke/detection-trial-limit}.
 
 \begin{thebibliography}{99}\footnotesize\setlength\itemsep{0pt}\setlength\parskip{0pt}
 \bibitem{Shepherd2009} B. Shepherd, L. Gandossi, K. Simola, Link between risk-informed in-service inspection and inspection qualification, ENIQ Report 36, EUR 23928 EN, European Commission, 2009.
@@ -230,5 +250,7 @@ The crack records are published in Ref.~\cite{Rummel1975}. Our transcription of 
 \bibitem{Littlewood1993} B. Littlewood, L. Strigini, Validation of ultrahigh dependability for software-based systems, Commun. ACM 36 (11) (1993) 69--80.
 \bibitem{ENIQ47} C. Annis, L. Gandossi, Influence of sample size and other factors on hit/miss probability of detection curves, ENIQ Report 47, EUR 25200 EN, European Commission, 2012.
 \bibitem{Rummel1975} W.D. Rummel, R.A. Rathke, P.H. Todd Jr., S.J. Mullen, The detection of tightly closed flaws by nondestructive testing (NDT) methods, MCR-75-212, Martin Marietta Aerospace, 1975.
+\bibitem{Rummel1974} W.D. Rummel, P.H. Todd Jr., S.A. Frecska, R.A. Rathke, The detection of fatigue cracks by nondestructive testing methods, NASA CR-2369, Martin Marietta Aerospace, 1974.
+\bibitem{Anderson1973} R.T. Anderson, T.J. DeLacy, R.C. Stewart, Detection of fatigue cracks by nondestructive testing methods, NASA CR-128946, Convair Aerospace Division of General Dynamics, 1973.
 \end{thebibliography}
 \end{document}

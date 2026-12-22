@@ -8,14 +8,16 @@ A trial in which all n cracks are found justifies, at 95% confidence, a risk red
 
 ## Contents
 - `manuscript/`: LaTeX source, figures and PDF.
-- `data/`: crack records of Rummel et al. (1975).
+- `data/`: crack records of Rummel et al. (1975 and 1974) and of a second laboratory (Anderson et al. 1973).
 - `make_paper.py`: all numbers (`paper_numbers.json`) and figures.
+- `second_experiment.py`: the 1974 cracks and the later inspection (`second_experiment.json`).
 - `check_paper.py`: recounts the records and compares the manuscript with the results.
 
 ## Run
 ```bash
 pip install -r requirements.txt
 python make_paper.py
+python second_experiment.py
 python check_paper.py
 ```
 
