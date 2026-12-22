@@ -2,7 +2,7 @@
 
 Programs and data for **How much risk reduction can repeated inspections claim? A limit set by the detection trial** (K.C. Nwokebirinwa and D. Peschka). Draft manuscript.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/kingsleynwoke/hydrogen-inspection-windows/blob/main/notebooks/colab_runner.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/kingsleynwoke/detection-trial-limit/blob/main/notebooks/colab_runner.ipynb)
 
 A trial in which all n cracks are found justifies, at 95% confidence, a risk reduction of at most about n/3, whatever the inspection interval. The numbers come from exact formulas, published examples and measured NASA crack records.
 
