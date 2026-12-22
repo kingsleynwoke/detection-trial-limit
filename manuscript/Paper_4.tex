@@ -1,0 +1,224 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=17mm,top=19mm,bottom=19mm,headheight=12pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{amsmath,mathptmx,graphicx,booktabs,array,xcolor,titlesec,fancyhdr,caption,microtype}
+\usepackage{amssymb,amsthm,mathtools}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\definecolor{sea}{HTML}{205C73}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,pdftitle={How much risk reduction can repeated inspections claim? A limit set by the detection trial},pdfauthor={Kingsley C. Nwokebirinwa and Dirk Peschka}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\itshape K.C. Nwokebirinwa and D. Peschka}
+\fancyhead[R]{\footnotesize\itshape Risk reduction justified by a detection trial}
+\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{start}{\fancyhf{}\fancyfoot[L]{\footnotesize\itshape Draft manuscript}\fancyfoot[R]{\small\thepage}\renewcommand{\footrulewidth}{.35pt}}
+\titleformat{\section}{\normalfont\fontsize{11}{12.5}\selectfont\bfseries}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalfont\itshape}{\thesubsection.}{.42em}{}
+\titlespacing*{\section}{0pt}{11pt plus 2pt minus 1pt}{6pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 1pt}{4pt}
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false,skip=4pt}
+\captionsetup[figure]{name=Fig.}
+\setlength\parindent{1em}\setlength\columnsep{6.5mm}\setlength{\emergencystretch}{1.4em}
+\setlength\textfloatsep{12pt plus 2pt minus 3pt}\setlength\dbltextfloatsep{13pt plus 2pt minus 3pt}
+\renewcommand{\dbltopfraction}{.88}\renewcommand{\topfraction}{.88}\renewcommand{\textfraction}{.09}\renewcommand{\arraystretch}{1.13}
+\widowpenalty=7000 \clubpenalty=6500
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}{Proposition}\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}\newcommand{\Prob}{\mathbb P}
+\begin{document}
+\twocolumn[{\begingroup\parindent=0pt
+{\raggedright\fontsize{19.5}{22}\selectfont How much risk reduction can repeated inspections claim?\\ A limit set by the detection trial\par}
+\vspace{9pt}{\large Kingsley C. Nwokebirinwa$^{\mathrm{a,b,*}}$, Dirk Peschka$^{\mathrm{a}}$\par}\vspace{5pt}
+{\small\itshape $^{\mathrm{a}}$ Weierstrass Institute for Applied Analysis and Stochastics (WIAS), Berlin, Germany\\
+$^{\mathrm{b}}$ Technische Universit\"at Berlin, Berlin, Germany\\ $^{*}$ Corresponding author\par}
+\vspace{8pt}\hrule height .45pt\vspace{6pt}
+\begin{minipage}[t]{.247\textwidth}{\small\textls[125]{ARTICLE INFO}}\par\vspace{5pt}\hrule\vspace{6pt}
+\small\textit{Keywords}\\In-service inspection\\Probability of detection\\Inspection qualification\\Structural reliability\\Fatigue cracks\end{minipage}\hfill
+\begin{minipage}[t]{.713\textwidth}{\small\textls[125]{ABSTRACT}}\par\vspace{5pt}\hrule\vspace{6pt}\fontsize{9.5}{11.15}\selectfont
+Risk assessments often compensate for imperfect crack detection by inspecting more often. This works only if a crack missed once can be found later. We show that the evidence for such a claim is limited by the number of different cracks in the detection trial. If a share of cracks is missed at every visit, no schedule reduces the risk below that share of the uninspected risk. A trial in which all $n$ cracks are found therefore justifies, at 95\% confidence, a risk reduction of at most about $n/3$, whatever the inspection interval and however often each crack was examined. A trial with 29 cracks supports a factor of at most 10.2, one with 10 cracks a factor of 3.9, and a factor of 100 requires 299 cracks. The limit applies to every statistical method that uses the trial alone. With 29 cracks and a 100-fold target, even a perfect tool can be certified with probability at most 0.07. We also give a test that needs no independence between visits and credits only as many visits as the trial had looks. We apply the limit to measured data. In published NASA records for 238 weld cracks, independence promises a reduction in missed cracks by factors of 266 to 1,965 after three inspections, while the same records justify 12 to 20. In all ten inspection procedures studied, more cracks were missed by all three operators than independence predicts. The limit gives operators and regulators a simple check on the inspection credit in a risk assessment.
+\end{minipage}\par\vspace{7pt}\hrule height .45pt\endgroup\vspace{10pt}}]
+\thispagestyle{start}
+
+\section{Introduction}
+An operator whose inspection tool misses too many cracks can improve the tool or use it more often. The second option looks attractive on paper. In a published qualification example, one visit finds 75\% of the cracks~\cite{Shepherd2009}. If visits were independent, three of them would miss fewer than 2\%. The calculation fails if the cracks missed on the first visit are those that the tool cannot see, for example because they are tightly closed, badly oriented or outside the scanned area.
+
+The two extremes have long been recognised. Simonen and Woo~\cite{Simonen1984} compared purely random misses, for which the miss probabilities of successive inspections multiply, with purely systematic ones, for which only the last and best inspection counts. In their example the two assumptions differ by a factor of 100. Khaleel and Simonen~\cite{Khaleel2009} found in simulations of nuclear piping that, when the results of successive inspections are fully dependent, very frequent inspection reaches a ceiling. The reduction in leak probability then levels off at about $1/\varepsilon$, where $\varepsilon$ is the share of very large cracks that is still missed. Their detection curves assume values of $\varepsilon$ between 0.005 and 0.25, partly from expert judgement. Shook et al.~\cite{Shook2008} and Jung et al.~\cite{Jung2024} studied intermediate degrees of dependence. A companion paper derives the range of risk that remains possible when the average detection probability and the joint detections of two or three inspections are known~\cite{Companion}.
+
+The favourable extreme is still used to set intervals. The qualification example above comes from a European project that linked qualification, risk reduction and inspection interval~\cite{Shepherd2009}. In it, the failure probability was to be reduced by about 99\%. The qualification supported a detection probability of 75\% instead of the intended 95\%, so the interval was shortened from ten years to five, and the target was then considered met. The inspection model gave each visit the same chance of finding a crack, regardless of earlier misses. Methods that place inspections where the risk reaches a limit~\cite{Sorensen2008,Kale2008,Grooteman2020} also need a rule for what repeated inspections achieve.
+
+Guidance on detection trials contains a related warning. The handbook MIL-HDBK-1823A~\cite{MIL1823A} calls it a misconception that repeated inspections improve the detection probability. It states that repeated looks at the same crack are not independent and do not enlarge the sample. ENIQ Report~41~\cite{ENIQ41} agrees that the number of cracks, and not the number of inspections, limits the information in a trial. Both documents apply this to the estimation of detection curves. Neither derives how much risk reduction a trial can support when a component is inspected repeatedly.
+
+The ceiling and the special role of different cracks are thus known separately. This paper connects them. We ask how much risk reduction the trial can justify if nothing is assumed about the dependence between visits. The answer depends on the number of \emph{different} cracks in the trial and is the same for every inspection schedule. A similar limit is known for software. Littlewood and Strigini~\cite{Littlewood1993} argued that failure-free testing cannot establish extremely low failure rates, because the evidence is too small whatever the statistical method.
+
+Our contributions are (i) a proof that the ceiling holds for every inspection schedule and time period, (ii) the largest risk reduction that a trial can justify, with a proof that no statistical method based on the trial alone can do better, (iii) a test that certifies a schedule without assuming independent visits, and (iv) an application to a published qualification example, a ten-flaw performance test and measured inspection records of 377 fatigue cracks.
+
+\section{Setting}\label{sec:setting}
+Consider a randomly chosen crack. Without inspection it would cause failure at time $T$, where $T=\infty$ means no failure within the period studied. For a period $W$, such as one year or the design life, the uninspected risk is $\rho(W)=\Prob(T\in W)$. A schedule $S$ is a finite set of visits. A crack that is detected before $T$ is repaired and causes no failure. The risk under the schedule is
+\begin{equation}
+R_S(W)=\Prob(T\in W,\ \text{missed at all visits in }S\text{ before }T).
+\end{equation}
+The required reduction factor for a target $r$ is $F=\rho(W)/r$.
+
+We call a crack \emph{blind} to the inspection system if every visit misses it, and write $q$ for the share of blind cracks. We assume:
+\begin{itemize}\setlength\itemsep{1pt}
+\item[A1.] Whether a crack is blind does not depend on its growth.
+\item[A2.] The trial cracks are independent random draws from the cracks met in service, and the trial uses the same inspection system.
+\end{itemize}
+If blind cracks were more common among the dangerous ones, the risk would be higher than under A1. If trial cracks were easier to find than service cracks, the trial would prove less than under A2.
+
+\section{What a trial can justify}\label{sec:limit}
+\begin{proposition}[limit for every schedule]\label{prop:floor}
+Under A1, $R_S(W)\ge q\,\rho(W)$ for every schedule $S$ and period $W$. A target $r$ can be met only if $q\le r/\rho(W)=1/F$.
+\end{proposition}
+\begin{proof}
+A blind crack is missed at every visit of any schedule. Hence $R_S(W)\ge\Prob(T\in W,\text{ blind})=q\,\rho(W)$ by A1.
+\end{proof}
+More visits reduce the risk from cracks that can be found and leave the risk from blind cracks unchanged. This is the general form of the ceiling $1/\varepsilon$ observed by Khaleel and Simonen~\cite{Khaleel2009}. Without A1, the same argument gives $R_S(W)\ge\Prob(\text{blind}\mid T\in W)\,\rho(W)$, so the relevant share is the one among cracks that would fail.
+
+A trial examines $n$ different cracks, each any number of times. A \emph{certification rule} takes the complete trial record and decides whether to accept the claim that a reduction by the factor $F$ is possible. The rule may be random. It is valid at level $\alpha$ if it accepts with probability at most $\alpha$ whenever $q>1/F$. By Proposition~\ref{prop:floor}, accepting in that case would mean accepting a target that no schedule can meet.
+
+\begin{theorem}[number of cracks]\label{thm:limit}
+Let $F>1$, $0<\alpha<1$ and assume A2.
+\begin{enumerate}\setlength\itemsep{1pt}
+\item[(a)] For every valid rule, the probability of accepting a perfect tool, which finds every crack at every look, is at most
+\begin{equation}\min\{1,\ \alpha\,(1-1/F)^{-n}\}.\label{eq:power}\end{equation}
+\item[(b)] The rule that accepts if and only if every crack is found at least once is valid if and only if
+\begin{equation}n\ \ge\ n_F=\frac{\ln\alpha}{\ln(1-1/F)}.\label{eq:n}\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For $q>1/F$, consider a population in which a share $q$ is blind and all other cracks are found at every look. With probability $(1-q)^n$ the trial contains no blind crack, and its record is then the one a perfect tool would give. If the rule accepts a perfect tool with probability $c$, it accepts here with probability at least $c(1-q)^n$. Validity requires $c(1-q)^n\le\alpha$ for all $q>1/F$, and $q\downarrow1/F$ gives (a). For (b), the rule accepts only if the trial contains no blind crack, which has probability at most $(1-q)^n<(1-1/F)^n$ when $q>1/F$. This is at most $\alpha$ if $n\ge n_F$. If $n<n_F$, the population above with $q$ close to $1/F$ is accepted with probability above $\alpha$.
+\end{proof}
+
+\begin{corollary}[largest justified reduction]\label{cor:third}
+A trial in which all $n$ cracks are found justifies a reduction factor of at most
+\begin{equation}F_{\max}(n)=\frac1{1-\alpha^{1/n}},\label{eq:third}\end{equation}
+which satisfies $n/\ln(1/\alpha)<F_{\max}(n)<n/\ln(1/\alpha)+1$. At 95\% confidence $\ln(1/\alpha)=2.996$, so $F_{\max}(n)\approx n/3$ for large~$n$.
+\end{corollary}
+\begin{proof}
+Solve Eq.~\eqref{eq:n} for $F$. With $x=\ln(1/\alpha)/n$, the bounds follow from $1/x<1/(1-e^{-x})<1/x+1$ for $x>0$.
+\end{proof}
+
+The number $1-\alpha^{1/n}$ is the familiar upper confidence limit after $n$ trials without failure. It also underlies the use of 29 cracks, all found, to demonstrate a detection probability of 90\% at 95\% confidence~\cite{ENIQ41}. The new element is its role here. It limits the benefit of the entire inspection programme, because shorter intervals cannot compensate for blind cracks. By Theorem~\ref{thm:limit}(a), no other analysis of the trial can remove this limit. Three consequences matter in practice.
+
+First, \emph{repeated looks at the same crack do not raise the limit}. This agrees with the guidance on sample size~\cite{MIL1823A,ENIQ41} and extends it from detection curves to the credit for an inspection programme. The looks have a different use, described in Section~\ref{sec:cert}. Second, \emph{a better tool does not help if the trial is too small}. For $F=100$ and $n=29$, Eq.~\eqref{eq:power} gives a chance of at most 0.067 of certifying even a perfect tool. Third, \emph{the limit covers all analysis methods}, including fitted detection curves, as long as they are valid for every population allowed by A2. A method can exceed it only through further assumptions or other evidence, which then need their own justification.
+
+Common detection curves contain such an assumption. The standard two-parameter models approach a detection probability of one for large cracks. ENIQ Report~47~\cite{ENIQ47} warns that they are valid only if the true curve does so, and that a lower plateau can go unnoticed when the trial has no large cracks. The absence of blind cracks is then an input to the curve and not a finding. MIL-HDBK-1823A recommends at least 60 cracks for find-or-miss data~\cite{MIL1823A}. Sixty cracks, all found, justify a factor of at most 20.5.
+
+If $x$ of the $n$ cracks are missed on every look, the exact binomial upper limit $q_U(x,n)$ replaces $1-\alpha^{1/n}$, and the justified factor falls to $1/q_U(x,n)$. Table~\ref{tab:n} and Fig.~\ref{fig:ceiling} give values.
+
+\begin{table}[!tb]\small\setlength{\tabcolsep}{3pt}
+\caption{Different cracks needed to justify a risk reduction factor $F$ at 95\% confidence when all are found, and the largest factor justified by published trial sizes. These are the ten-flaw test of Section~\ref{sec:asme}, 29 and 59 cracks for detection probabilities of 90\% and 95\%~\cite{ENIQ41}, the recommended minimum of 60~\cite{MIL1823A}, the 100 equivalent trials of Section~\ref{sec:eniq} and the data sets of Section~\ref{sec:nasa}.}\label{tab:n}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccccc@{}}\toprule
+Required $F$ & 2 & 5 & 10 & 20 & 50 & 100 & 1,000\\
+Cracks needed & 5 & 14 & 29 & 59 & 149 & 299 & 2,995\\\midrule
+Cracks in trial & 10 & 29 & 59 & 60 & 100 & 139 & 238\\
+Largest $F$ & 3.9 & 10.2 & 20.2 & 20.5 & 33.9 & 46.9 & 79.9\\\bottomrule
+\end{tabular*}\end{table}
+
+\begin{figure*}[!t]\centering\includegraphics[width=.93\textwidth]{figs/ceiling.pdf}
+\caption{The number of different cracks limits the credit for inspection (95\% confidence). (a) Largest risk reduction justified by a trial in which every crack is found. (b) Highest probability with which any valid rule can certify a perfect tool.}\label{fig:ceiling}\end{figure*}
+
+\section{Certifying a schedule without independence}\label{sec:cert}
+Theorem~\ref{thm:limit} states what is necessary. To certify an actual schedule, we must also show that cracks which are not blind are found in time. Repeated looks provide this information. Let a crack have a persistent feature $U$, such as closure or orientation, and assume:
+\begin{itemize}\setlength\itemsep{1pt}
+\item[A3.] Given $U$ and the crack size, looks are independent. The detection probability does not fall as the crack grows. $U$ is independent of growth.
+\item[A4.] The $n$ trial cracks have a fixed reference size. Each is examined $m$ times.
+\end{itemize}
+We allow any distribution of $U$, so the overall results of different visits may be strongly dependent. Let $K$ be the number of visits between the time when a service crack reaches the reference size and its failure. For $l=0,\dots,m$ define
+\begin{equation}g(l)=\Prob\big(T\in W,\ \min(K,m)\le l\big),\label{eq:g}\end{equation}
+which follows from the growth model alone and increases to $g(m)=\rho(W)$. For trial crack $i$, let $L_i$ be the number of looks before its first detection, with $L_i=m$ if it is never found.
+
+\begin{theorem}[credit for as many visits as looks]\label{thm:cert}
+Under A2 to A4, $R_S(W)\le\E[g(L_1)]$. Let $g(0)<r<\rho(W)$ and
+\begin{equation}Y_i=\frac{g(L_i)-g(0)}{\rho(W)-g(0)},\qquad\theta=\frac{r-g(0)}{\rho(W)-g(0)}.\end{equation}
+Let $w_1,\dots,w_J$ be positive weights with sum one and $0\le\lambda_j\le1$, all chosen before the trial. Certifying the target $r$ when
+\begin{equation}\sum_{j=1}^J w_j\prod_{i=1}^n\Big(1+\lambda_j\frac{\theta-Y_i}{1-\theta}\Big)\ \ge\ \frac1\alpha\label{eq:wealth}\end{equation}
+is wrong with probability at most $\alpha$.
+\end{theorem}
+\begin{proof}
+Let $d(U)$ be the detection probability at the reference size. By A3, a crack that meets $K$ visits at or above this size escapes with probability at most $(1-d(U))^K\le(1-d(U))^{\min(K,m)}$ given $U$ and its growth. Taking expectations,
+\[R_S(W)\le\sum_{k=0}^m\Prob(T\in W,\min(K,m)=k)\,\E[(1-d(U))^k].\]
+By A2 and A4, $\E[(1-d(U))^k]=\Prob(L_1\ge k)$, so the sum equals $\E[g(L_1)]$. If the target is missed, then $\E[Y_i]>\theta$. Since $0\le Y_i\le1$, every factor in Eq.~\eqref{eq:wealth} is non-negative, and its mean is at most one. The $Y_i$ are independent, so the left side has mean at most one. Markov's inequality gives the claim.
+\end{proof}
+
+The trial thus supports credit for as many visits as it had looks, and further visits earn none. If every crack is found at the first look, then $Y_i=0$ for all $i$. For $\lambda=1$ with full weight, Eq.~\eqref{eq:wealth} becomes $(1-\theta)^{-n}\ge1/\alpha$, which for $g(0)=0$ is exactly condition~\eqref{eq:n}. In this case the test attains the limit of Theorem~\ref{thm:limit}. For risk in every year of a design life, the target can be certified if each annual test accepts. No correction for the number of years is needed, because a wrong decision requires a wrong acceptance in the year with the highest risk.
+
+\section{Published trials and claims}\label{sec:data}
+\subsection{A qualification example}\label{sec:eniq}
+In the example of Shepherd et al.~\cite{Shepherd2009}, the target is a 99\% reduction, so $F=100$. If a share $b$ of all cracks is blind, the reduction cannot exceed $1-b$. With 25\% missed at a single visit, the target can be reached only if at least 24 of these 25 percentage points are due to chance. A detection probability of 75\% does not contain this information. Trial evidence alone would require 299 different cracks, all found (Table~\ref{tab:n}). The four experts in the example valued the available technical evidence as equivalent to 15, 25, 65 and 100 trials. Even 100 equivalent trials without a miss would justify a factor of 33.9, a reduction of 97\%.
+
+Shepherd et al. recognise factors such as incomplete coverage that limit the detection probability at one visit. Our results show why such factors must also be carried through all visits. They remain when the interval is shortened.
+
+\subsection{A performance test with ten flaws}\label{sec:asme}
+Khaleel and Simonen~\cite{Khaleel2009} describe the performance test of ASME Section~XI, Appendix~VIII for the ultrasonic inspection of piping. A team examines at least 10 flaws and must detect at least 8. If a team finds all 10, the test justifies a reduction factor of at most 3.9. If it finds 8 in a single examination of each flaw, the factor is 2.0. The report calls an inspection strategy relatively effective if it improves reliability by a factor of 10 or more, which needs 29 flaws, all found. For their best detection curve, with $\varepsilon=0.005$, the authors give a theoretical limit of 200. Demonstrating it by trial alone would need 598 flaws. The authors also used data from larger studies and expert judgement, so their curves do not rest on the 10 flaws. Our result shows how much of the claim depends on that other evidence.
+
+\subsection{Fatigue cracks inspected by three operators}\label{sec:nasa}
+Rummel et al.~\cite{Rummel1975} recorded how many of three operators missed each of a large number of fatigue cracks in aluminium. We use every crack with a complete record: 139 in stiffened panels, inspected with seven procedures, and 238 in welded panels, inspected with three penetrant procedures. The other weld procedures and the third ultrasonic and eddy-current procedures on the stiffened panels are left out, because their operators evaluated shared recordings. For each procedure we compare two estimates of how much three inspections reduce the share of missed cracks. Independence gives $1/s^3$, where $s$ is the average share missed by one operator. The trial justifies $1/q_U(x,n)$, where $x$ cracks were missed by all three.
+
+Table~\ref{tab:nasa} and Fig.~\ref{fig:nasa} show the results. In all ten procedures, more cracks were missed by all three operators than independence predicts. For the welds, 6 to 13 cracks were missed every time, where independence predicts fewer than one. Independence promises reductions by factors of 266 to 1,965, whereas the trial justifies 12 to 20. Even without any miss, 238 cracks could not have justified more than 79.9. For the stiffened panels the justified factors are 4.9 to 13.5.
+
+\begin{table}[!tb]\small\setlength{\tabcolsep}{2.5pt}
+\caption{Three inspections of all recorded cracks of Rummel et al.~\cite{Rummel1975}. P, U and E denote penetrant, ultrasonic and eddy-current procedures. The table gives the average share missed by one operator, the number missed by all three (as predicted by independence and as observed) and the resulting reduction factors.}\label{tab:nasa}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+ & & Missed & \multicolumn{2}{c}{Missed by all} & \multicolumn{2}{c}{Reduction factor}\\\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Procedure & Cracks & once (\%) & Indep. & Obs. & Indep. & Justified\\\midrule
+Panel P1 & 139 & 21.8 & 1.4 & 18 & 96 & 5.4\\
+Panel P2 & 139 & 17.5 & 0.7 & 5 & 186 & 13.5\\
+Panel P3 & 139 & 21.1 & 1.3 & 14 & 106 & 6.5\\
+Panel U1 & 139 & 16.5 & 0.6 & 14 & 221 & 6.5\\
+Panel U2 & 139 & 20.1 & 1.1 & 17 & 122 & 5.6\\
+Panel E1 & 139 & 38.6 & 8.0 & 19 & 17 & 5.2\\
+Panel E2 & 139 & 28.3 & 3.1 & 20 & 44 & 4.9\\
+\addlinespace
+Weld P1 & 238 & 8.0 & 0.1 & 6 & 1,965 & 20.3\\
+Weld P2 & 238 & 15.5 & 0.9 & 12 & 266 & 12.4\\
+Weld P3 & 238 & 11.3 & 0.3 & 13 & 685 & 11.7\\
+\bottomrule\end{tabular*}\end{table}
+
+\begin{figure}[!t]\centering\includegraphics[width=\columnwidth]{figs/nasa.pdf}
+\caption{Reduction in missed cracks after three inspections of all recorded cracks. Circles show what the trial justifies at 95\% confidence and squares show the result of assuming independent inspections.}\label{fig:nasa}\end{figure}
+
+Short cracks are harder to find. Figure~\ref{fig:length} therefore repeats the calculation for every lower limit on crack length up to 11.4~mm. Leaving out short cracks removes misses, which raises the justified factor, but it also removes cracks from the trial, which lowers the ceiling. For the welds, no crack longer than about 6~mm was missed by all three operators, and the justified factor then equals the ceiling of Corollary~\ref{cor:third}. It falls as fewer cracks remain, although none of them was missed every time. No length limit gives a factor above 43.6 for the welds or 25.5 for the panels. These curves are for comparison. A length limit must be chosen before the trial if its confidence level is to hold.
+
+\begin{figure*}[!t]\centering\includegraphics[width=.93\textwidth]{figs/length.pdf}
+\caption{Reduction factor justified at 95\% confidence by the records of Rummel et al.~\cite{Rummel1975} when only cracks above a given length are included. (a) Welded panels. (b) Stiffened panels. Dotted lines show the ceiling if none of the included cracks were missed by all three operators.}\label{fig:length}\end{figure*}
+
+The records describe repeated use of a procedure on the same cracks by different operators, not visits years apart. Several cracks share a panel. If their results are correlated, the evidence is weaker than the binomial limit suggests.
+
+\section{Discussion}
+The results separate two properties that a single detection probability combines. One is the chance of finding a detectable crack on a visit, which more frequent inspection can improve. The other is the share of cracks that the system never finds, which it cannot. A trial measures the first through the number of looks and the second through the number of different cracks.
+
+For a risk assessment, the check is short. Divide the uninspected risk by the target to obtain $F$, and compare it with one third of the number of different cracks in the trial. If $F$ is clearly larger, the trial does not support the claimed credit at any interval. The operator can then add trial cracks, reduce the uninspected risk, for example through lower loads, or add an inspection method with different physical blind spots. The combination of methods must itself be tried on enough cracks.
+
+Large trials are costly, so modelling and experience are also used as evidence. Our results do not dismiss such evidence. They show how much of the claim it must carry. With 29 cracks and a 100-fold claim, the trial accounts for a factor of 10, and the remaining factor of 10 rests on other evidence. Stating this openly would make the claim easier to review.
+
+Several limits apply. The trial cracks must represent service cracks, which is difficult to ensure for artificial defects. Trials with deliberately difficult cracks may support more than the formula suggests, but only if the difference in difficulty can be quantified. Assumption A1 may fail if closure affects both growth and detection. The relevant blind share is then the share among cracks that would fail. We ignore new cracks, which add risk, and imperfect repairs. The confidence level of 95\% is a convention. At 90\%, the constant 3 becomes 2.3.
+
+\section{Conclusions}
+\begin{enumerate}\setlength\itemsep{1pt}
+\item If a share of cracks is missed at every visit, no inspection schedule reduces the risk below that share of the uninspected risk.
+\item At 95\% confidence, a trial that finds all of its $n$ different cracks justifies a risk reduction of about $n/3$ at most. This holds for every schedule, every number of looks per crack and every statistical method based on the trial alone.
+\item A trial with 10 cracks justifies a factor of at most 3.9 and one with 29 cracks a factor of 10.2. A factor of 100 needs 299 cracks.
+\item Repeated looks have a separate role. A schedule can be certified without assuming independent visits, with credit for as many visits as there were looks.
+\item In measured records of 238 weld cracks, independence gives reductions 21 to 97 times larger than the trial justifies after three inspections. In all ten procedures, more cracks were missed by every operator than independence predicts.
+\end{enumerate}
+
+\section*{Data and code}
+The crack records are published in Ref.~\cite{Rummel1975}. Our transcription of them and the programs that produce all numbers and figures are available at \url{https://github.com/kingsleynwoke/hydrogen-inspection-windows}.
+
+\begin{thebibliography}{99}\small\setlength\itemsep{1pt}
+\bibitem{Shepherd2009} B. Shepherd, L. Gandossi, K. Simola, Link between risk-informed in-service inspection and inspection qualification, ENIQ Report 36, EUR 23928 EN, European Commission, 2009.
+\bibitem{Simonen1984} F.A. Simonen, H.H. Woo, Analyses of the impact of inservice inspection using a piping reliability model, NUREG/CR-3869, PNL-5149, U.S. Nuclear Regulatory Commission, 1984.
+\bibitem{Khaleel2009} M.A. Khaleel, F.A. Simonen, Evaluations of structural failure probabilities and candidate inservice inspection programs, NUREG/CR-6986, PNNL-13810, U.S. Nuclear Regulatory Commission, 2009.
+\bibitem{Shook2008} B.D. Shook, H.R. Millwater, M.P. Enright, S.J. Hudak, W.L. Francis, Simulation of recurring automated inspections on probability-of-fracture estimates, Struct. Health Monit. 7 (4) (2008) 293--307.
+\bibitem{Jung2024} S. Jung, Y. Kim, D. Lee, J.-H. Choi, Analysis of reliability and effectiveness of repeated inspections based on correlated probability of detection, J. Nondestruct. Eval. 43 (2024) 96.
+\bibitem{Companion} K.C. Nwokebirinwa, D. Peschka, What repeated inspections reveal about missed flaws and the bounds on failure probability, manuscript, 2026.
+\bibitem{Sorensen2008} J.D. S{\o}rensen, G. Ersdal, Risk based inspection planning of ageing structures, in: Proc. 27th Int. Conf. on Offshore Mechanics and Arctic Engineering, Estoril, 2008, OMAE2008-57404.
+\bibitem{Kale2008} A.A. Kale, R.T. Haftka, B.V. Sankar, Efficient reliability-based design and inspection of stiffened panels against fatigue, J. Aircr. 45 (1) (2008) 86--97.
+\bibitem{Grooteman2020} F.P. Grooteman, Probabilistic fail-safe structural risk analyses, NLR-TP-2020-416, Royal Netherlands Aerospace Centre, 2020.
+\bibitem{MIL1823A} U.S. Department of Defense, Nondestructive evaluation system reliability assessment, Handbook MIL-HDBK-1823A, 2009.
+\bibitem{ENIQ41} L. Gandossi, C. Annis, Probability of detection curves: statistical best-practices, ENIQ Report 41, EUR 24429 EN, European Commission, 2010.
+\bibitem{Littlewood1993} B. Littlewood, L. Strigini, Validation of ultrahigh dependability for software-based systems, Commun. ACM 36 (11) (1993) 69--80.
+\bibitem{ENIQ47} C. Annis, L. Gandossi, Influence of sample size and other factors on hit/miss probability of detection curves, ENIQ Report 47, EUR 25200 EN, European Commission, 2012.
+\bibitem{Rummel1975} W.D. Rummel, R.A. Rathke, P.H. Todd Jr., S.J. Mullen, The detection of tightly closed flaws by nondestructive testing (NDT) methods, MCR-75-212, Martin Marietta Aerospace, 1975.
+\end{thebibliography}
+\end{document}
